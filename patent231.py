@@ -48,14 +48,14 @@ def run(model,backend,folder,generate,limit=None,identity=None,version=VERSION,s
     common.report(folder,plan,version)
     for i,row in enumerate(plan,1):
         pid=row['patent'];file=folder/(pid+'.json');r=json.loads(file.read_text(encoding='utf8')) if file.exists() else None
-        if r and r.get('completed'):continue
+        if r and r.get('completed') and not r.get('error'):continue
         st=time.monotonic();payloads,cov=selector(row['full_text']);preparation=time.monotonic()-st
         if not payloads:raise RuntimeError('Empty patent text: '+pid)
         if r is None:
             expert=[{'name':x['name'],'number':x['number'],'id':x.get('unified_id') or index.expert.get((pid,str(x['number'])))} for x in row['expert']]
             r={'patent':pid,'version':version,'expert':expert,'expected_ids':sorted({x['id'] for x in expert if x['id']}),'coverage':cov,'chunks':[],'completed':False,'selected_ids':[],'accepted_ids':[],'primary_ids':[],'findings':[],'search_seconds':0.,'preparation_seconds':round(preparation,4),'model_seconds':0.,'mapping_seconds':0.,'total_seconds':round(preparation,4)}
         for j,payload in enumerate(payloads,1):
-            if j<=len(r['chunks']):continue
+            if j<=len(r['chunks']) and 'error' not in r['chunks'][j-1]:continue
             req=request(model,payload,backend);rec={'index':j,'total':len(payloads),'request':req,'model_seconds':0.,'mapping_seconds':0.,'findings':[]};start=time.monotonic();mt=time.monotonic()
             try:
                 try:raw=generate(req);rec['raw']=raw
@@ -72,13 +72,18 @@ def run(model,backend,folder,generate,limit=None,identity=None,version=VERSION,s
                 rec['findings']=[validate(item,payload,index) for item in items];rec['mapping_seconds']=round(time.monotonic()-mt,4)
             except Exception as exc:rec['error']=str(exc)
             rec['total_seconds']=round(time.monotonic()-start,4)
-            r['chunks'].append(rec)
+            if j<=len(r['chunks']):
+                prior=r['chunks'][j-1]
+                rec['previous_failures']=prior.pop('previous_failures',[])+[prior]
+                r['chunks'][j-1]=rec
+            else:r['chunks'].append(rec)
             r['model_seconds']=sum(c['model_seconds'] for c in r['chunks']);r['mapping_seconds']=sum(c['mapping_seconds'] for c in r['chunks']);r['total_seconds']=round(r['preparation_seconds']+sum(c['total_seconds'] for c in r['chunks']),3)
             r['findings']=[{**f,'chunk':c['index']} for c in r['chunks'] for f in c['findings']]
             r['selected_ids']=sorted({f['selected_id'] for f in r['findings'] if f.get('selected_id')});r['accepted_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id')});r['primary_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id') and f.get('role')=='основной' and f.get('role_supported') and not f.get('role_conflict')})
             r['chunk_errors']=sum('error' in c for c in r['chunks'])
             if r['chunk_errors']:r['error']=f"{r['chunk_errors']} failed chunks"
-            r['completed']=len(r['chunks'])==len(payloads);b.save(file,r)
+            else:r.pop('error',None)
+            r['completed']=len(r['chunks'])==len(payloads) and not r['chunk_errors'];b.save(file,r)
             print(f'{i}/{len(plan)} {pid} fragment {j}/{len(payloads)} {rec["total_seconds"]}s',flush=True)
         common.report(folder,plan,version)
     return folder/'report.html'

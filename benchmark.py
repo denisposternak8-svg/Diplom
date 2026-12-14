@@ -33,7 +33,12 @@ def parse(raw,backend):
     if not isinstance(obj,dict) or set(obj)!=set(FIELDS) or any(not isinstance(obj[k],str) for k in FIELDS):raise ValueError('Invalid output schema')
     return obj
 def save(p,r):
-    tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf8');tmp.replace(p)
+    tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf8');
+    for attempt in range(7):
+        try:tmp.replace(p);return
+        except PermissionError:
+            if attempt==6:raise
+            time.sleep(.15*(attempt+1))
 def report(folder,rows):
     results=[json.loads((folder/f"{r['idfe']}.json").read_text(encoding='utf8')) for r in rows if (folder/f"{r['idfe']}.json").exists()]
     valid=[r for r in results if 'prediction' in r]
@@ -61,7 +66,7 @@ def main():
     save(p,conf)
     for i,r in enumerate(rows,1):
         path=folder/f"{r['idfe']}.json"
-        if path.exists():continue
+        if path.exists() and 'prediction' in json.loads(path.read_text(encoding='utf8')):continue
         payload=request(args.model,r['text'],args.backend,args.context);out={**r,'request':payload};t=time.monotonic()
         try:
             out['raw']=call(api,args.backend,payload);out['prediction']=parse(out['raw'],args.backend);out['metrics']={k:score(r['gold'][k],out['prediction'][k]) for k in FIELDS}

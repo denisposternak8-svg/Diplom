@@ -80,10 +80,13 @@ def main():
         path=patent23.run('Bonsai 2 27B HF '+args.mode,'hf',ROOT/'results'/(('v232' if args.filtered else 'v231' if args.direct else 'v23')+'_bonsai_hf_'+args.mode),generate,identity=identity)
         webbrowser.open(path.as_uri());return
     rows=b.read_rows('test');folder=ROOT/'results'/('hf_'+args.mode);folder.mkdir(parents=True,exist_ok=True)
-    b.save(folder/'configuration.json',{**signature,'mode':args.mode,'adapter':str(adapter) if args.mode=='after' else None,'test_sha256':hashlib.sha256((ROOT/'data/test.jsonl').read_bytes()).hexdigest()})
+    config={**signature,'mode':args.mode,'adapter':str(adapter) if args.mode=='after' else None,'test_sha256':hashlib.sha256((ROOT/'data/test.jsonl').read_bytes()).hexdigest(),'adapter_hash':hashlib.sha256((adapter/'adapter_model.safetensors').read_bytes()).hexdigest() if args.mode=='after' else None}
+    cp=folder/'configuration.json'
+    if cp.exists() and json.loads(cp.read_text(encoding='utf8'))!=config:raise RuntimeError('HF settings changed. Move the old run folder before continuing.')
+    b.save(cp,config)
     for i,r in enumerate(rows,1):
         path=folder/(r['idfe']+'.json')
-        if path.exists():continue
+        if path.exists() and 'prediction' in json.loads(path.read_text(encoding='utf8')):continue
         msg,p=prefix(r);rec={**r,'request':{'messages':msg,'max_new_tokens':700,'do_sample':False}};t=time.monotonic()
         try:
             x=torch.tensor([p],device='cuda')

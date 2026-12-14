@@ -29,7 +29,7 @@ if(-not (Test-Path -LiteralPath $python)){
     }
 }
 if(-not (Test-Path -LiteralPath '.venv/Scripts/python.exe')){& $python -m venv .venv; if($LASTEXITCODE -ne 0){throw 'venv failed'}}
-& '.venv/Scripts/python.exe' -c "import pymorphy3" 2>$null
+& '.venv/Scripts/python.exe' -c "import importlib.util,sys;sys.exit(0 if all(importlib.util.find_spec(m) for m in ('pymorphy3','pymorphy3_dicts_ru')) else 1)" 2>$null
 if($LASTEXITCODE -ne 0){& '.venv/Scripts/python.exe' -m pip install pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142; if($LASTEXITCODE -ne 0){throw 'Morphology dependency installation failed'}}
 & '.venv/Scripts/python.exe' -B server.py prepare
 if($LASTEXITCODE -ne 0){throw 'Preparation failed; see message above.'}

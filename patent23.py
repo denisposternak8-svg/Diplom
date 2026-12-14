@@ -103,8 +103,11 @@ class Index:
         if not isinstance(item,dict):return {'raw_item':item,'status':'отклонено','reason':'Не объект'}
         r={'raw_item':item,'selected_id':None,'proposed_id':None,'role':item.get('role'),'status':'отклонено','reason':None}
         pick=item.get('pick');name=item.get('effect','')
-        if type(pick) is int and 1<=pick<=len(chosen):key=chosen[pick-1]
-        elif pick==0 and isinstance(name,str) and name.strip():
+        if type(pick) is int and 1<=pick<=len(chosen):
+            key=chosen[pick-1]
+            if isinstance(name,str) and name.strip() and self.map_name(name)!=[key]:
+                r['reason']='Номер карточки противоречит названию или название неоднозначно';return r
+        elif type(pick) is int and pick==0 and isinstance(name,str) and name.strip():
             matches=self.map_name(name);r['mapping_candidates']=matches
             if len(matches)!=1:r.update(status='не сопоставлен',reason='Название не имеет однозначного соответствия');return r
             key=matches[0]
@@ -151,14 +154,26 @@ def parse(raw,backend):
     return o['findings']
 def report(folder,plan,version="v23"):
     rs=[json.loads((folder/(r['patent']+'.json')).read_text(encoding='utf8')) for r in plan if (folder/(r['patent']+'.json')).is_file()]
-    rs=[r for r in rs if r.get('completed',True)]
+    attempted=rs
+    rs=[r for r in attempted if r.get('completed',True) and 'error' not in r]
     def pairs(r,flag):return set(r.get(flag,[]))
     n=sum(len(r['expected_ids']) for r in rs);candidate=sum(len(pairs(r,'candidate_ids')&pairs(r,'expected_ids')) for r in rs);raw=sum(len(pairs(r,'selected_ids')&pairs(r,'expected_ids')) for r in rs);match=sum(len(pairs(r,'accepted_ids')&pairs(r,'expected_ids')) for r in rs);primary=sum(len(pairs(r,'primary_ids')&pairs(r,'expected_ids')) for r in rs)
     total=sum(len(r.get('accepted_ids',[])) for r in rs);primary_total=sum(len(r.get('primary_ids',[])) for r in rs)
-    summary={'version':version,'processed':len(rs),'total':len(plan),'errors':sum('error' in r for r in rs),'expert_total':n,'candidate_matches':candidate if version=='v23' else None,'raw_matches':raw,'matched':match,'accepted_total':total,'additional':total-match,'primary_matched':primary,'primary_total':primary_total,'recall':match/n if n else None,'agreement':match/total if total else None,'mean_seconds':sum(r['total_seconds'] for r in rs)/len(rs) if rs else None,'search_seconds':sum(r['search_seconds'] for r in rs),'model_seconds':sum(r['model_seconds'] for r in rs),'mapping_seconds':sum(r['mapping_seconds'] for r in rs),'request_count':sum((len(r.get('chunks',[]))+sum('retry' in c for c in r.get('chunks',[]))) if version in ('v23.1','v23.2') else int('request' in r) for r in rs),'chunk_errors':sum(r.get('chunk_errors',0) for r in rs),'preparation_seconds':sum(r.get('preparation_seconds',0) for r in rs),'text_coverage':sum(r.get('coverage',{}).get('chars_sent',0) for r in rs)/max(1,sum(r.get('coverage',{}).get('chars_total',0) for r in rs))}
+    summary={'version':version,'processed':len(rs),'total':len(plan),'errors':sum('error' in r for r in rs),'expert_total':n,'candidate_matches':candidate if version=='v23' else None,'raw_matches':raw,'matched':match,'accepted_total':total,'additional':total-match,'primary_matched':primary,'primary_total':primary_total,'recall':match/n if n else None,'agreement':match/total if total else None,'mean_seconds':sum(r['total_seconds'] for r in rs)/len(rs) if rs else None,'search_seconds':sum(r['search_seconds'] for r in rs),'model_seconds':sum(r['model_seconds'] for r in rs),'mapping_seconds':sum(r['mapping_seconds'] for r in rs),'request_count':sum((len(r.get('chunks',[]))+sum('retry' in c for c in r.get('chunks',[]))) if version in ('v23.1','v23.2') else int('request' in r)+int('retry' in r) for r in rs),'chunk_errors':sum(r.get('chunk_errors',0) for r in rs),'preparation_seconds':sum(r.get('preparation_seconds',0) for r in rs),'text_coverage':sum(r.get('coverage',{}).get('chars_sent',0) for r in rs)/max(1,sum(r.get('coverage',{}).get('chars_total',0) for r in rs))}
+    records=[c for r in attempted for c in r.get('chunks',[r])]
+    attempts=[v for c in records for v in [*c.get('previous_failures',[]),c]]
+    summary.update(errors=sum('error' in r for r in attempted),chunk_errors=sum(r.get('chunk_errors',0) for r in attempted),
+        status='готово' if len(rs)==len(plan) else 'не завершён',
+        total_seconds=round(sum(r['total_seconds'] for r in rs),3),
+        failed_attempts=sum('error' in c for c in attempts),
+        all_requests=sum(int('request' in c)+int('retry' in c) for c in attempts),
+        all_model_seconds=round(sum(c['model_seconds'] for c in attempts),4),
+        missed=n-match,recall_pct=round(100*match/n,2) if n else None,agreement_pct=round(100*match/total,2) if total else None,
+        matched_patents=sum(bool(pairs(r,'expected_ids')&pairs(r,'accepted_ids')) for r in rs))
     b.save(folder/'summary.json',summary);e=lambda x:html.escape(str(x))
     h=['<!doctype html><meta charset=utf-8><title>'+e(version)+'</title><style>body{font:16px system-ui;max-width:1200px;margin:24px auto}article{border:1px solid #b9c0c8;padding:16px;margin:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:7px;border:1px solid #ccc;vertical-align:top}table{border-collapse:collapse;width:100%}</style><h1>'+e(version)+' — патенты без E5</h1><p>Совпадение с разметкой — не подтверждение роли или физической корректности. Основные эффекты отдельно; дополнительные требуют экспертной проверки.</p><pre>'+e(json.dumps(summary,ensure_ascii=False,indent=2))+'</pre>']
-    for i,r in enumerate(rs,1):
+    h.append(f"<h2>{summary['status']} · успешно {len(rs)}/{len(plan)} · ошибок {summary['errors']}</h2><p>Совпало с экспертами {match}/{n} · среди принятых {match}/{total} · вне разметки {total-match} · пропущено {n-match}</p><p>Метрики и среднее время рассчитаны по полностью обработанным патентам. Все попытки запросов с учётом сбоев — {summary['all_requests']}, время обращений к модели — {summary['all_model_seconds']} с.</p>")
+    for i,r in enumerate(attempted,1):
         ex={x['id']:x['name'] for x in r['expert'] if x['id']};matches=pairs(r,'expected_ids')&pairs(r,'accepted_ids')
         h.append(f'<article><h2>{i}/{len(plan)} {e(r["patent"])} — {r["total_seconds"]:.2f} с</h2><p>Эксперты: {e("; ".join(k+" "+v for k,v in ex.items()))}</p><p>Совпало: {e("; ".join(k+" "+ex[k] for k in sorted(matches)) or "нет")}</p><p>Охват: {e(r.get("coverage"))}; ошибка: {e(r.get("error","нет"))}</p><table><tr><th>ID / эффект</th><th>Роль модели</th><th>Статус</th><th>Цитата / основание роли</th></tr>')
         for f in r.get('findings',[]):h.append(f'<tr><td>{e(f.get("selected_id",""))} {e(f.get("name",f.get("raw_item","")))}</td><td>{e(f.get("role"))}</td><td>{e(f.get("status"))} {e(f.get("reason") or "")}</td><td>{e(f.get("quote",""))}<br>{e(f.get("role_evidence",""))}</td></tr>')
@@ -175,14 +190,23 @@ def run(model,backend,folder,generate,limit=None,identity=None):
     report(folder,plan)
     for i,row in enumerate(plan,1):
         pid=row['patent'];file=folder/(pid+'.json')
-        if file.exists():continue
+        prior=json.loads(file.read_text(encoding='utf8')) if file.exists() else None
+        if prior and 'error' not in prior:continue
         t=time.monotonic();expert=[{'name':x['name'],'number':x['number'],'id':x.get('unified_id') or index.expert.get((pid,str(x['number'])))} for x in row['expert']];r={'patent':pid,'expert':expert,'expected_ids':sorted({x['id'] for x in expert if x['id']}),'selected_ids':[],'accepted_ids':[],'primary_ids':[],'search_seconds':0.,'model_seconds':0.,'mapping_seconds':0.,'findings':[]}
+        if prior:r['previous_failures']=prior.pop('previous_failures',[])+[prior]
         try:
             st=time.monotonic();payload,chosen,cov=index.prepare(row['full_text']);r.update(candidate_ids=chosen,coverage=cov,search_seconds=round(time.monotonic()-st,4));req=request(model,payload,backend);r['request']=req
             mt=time.monotonic()
             try:raw=generate(req);r['raw']=raw
             finally:r['model_seconds']=round(time.monotonic()-mt,4)
-            items=parse(raw,backend)
+            try:items=parse(raw,backend)
+            except ValueError:
+                reason=raw.get('done_reason') if backend=='ollama' else raw['choices'][0].get('finish_reason') if backend=='llama' else None
+                if reason!='length':raise
+                retry=request(model,payload,backend,limit=3000);r['retry']={'request':retry};mt=time.monotonic()
+                try:raw2=generate(retry);r['retry']['raw']=raw2
+                finally:r['model_seconds']+=round(time.monotonic()-mt,4)
+                items=parse(raw2,backend)
             mt=time.monotonic();r['findings']=[index.validate(f,payload,chosen) for f in items];r['mapping_seconds']=round(time.monotonic()-mt,4)
             r['selected_ids']=sorted({f['selected_id'] for f in r['findings'] if f.get('selected_id')});r['accepted_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id')});r['primary_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id') and f.get('role')=='основной' and f.get('role_supported') and not f.get('role_conflict')})
         except Exception as exc:r['error']=str(exc)
@@ -194,12 +218,13 @@ def compare_runs():
     for f in sorted(results.glob('*/summary.json')):
         r=json.loads(f.read_text(encoding='utf8'))
         if r.get('version') in ('v23','v23.1','v23.2'):rows.append({'run':f.parent.name,**r})
-    cols=['version','processed','expert_total','candidate_matches','raw_matches','matched','accepted_total','additional','primary_matched','primary_total','mean_seconds','request_count','text_coverage','errors']
+    cols=['version','status','processed','total','recall_pct','agreement_pct','total_seconds','model_seconds','all_requests','expert_total','candidate_matches','raw_matches','matched','accepted_total','additional','primary_matched','primary_total','mean_seconds','request_count','text_coverage','errors']
     h=['<!doctype html><meta charset=utf-8><title>v23 comparison</title><style>body{font:16px system-ui;margin:24px}th,td{padding:8px;border:1px solid #bbb}table{border-collapse:collapse}</style><h1>v22 / v23 / v23.1 / v23.2 — сравнение на 69 патентах</h1><p>v22 Qwen/E5: 69/69, 87/94 кандидаты, 83/94 выбраны, 80/94 с текстовой опорой, 177 находок, 97 вне разметки, 9,27 с/патент. Роли v22 не сопоставимы с новым основным подмножеством. Сравнение влияния LoRA — HF base/after.</p><table><tr><th>Прогон</th>'+''.join('<th>'+k+'</th>' for k in cols)+'</tr>']
-    historical={'version':'v22','processed':69,'expert_total':94,'candidate_matches':87,'raw_matches':83,'matched':80,'accepted_total':177,'additional':97,'primary_matched':None,'primary_total':None,'mean_seconds':9.27,'request_count':69,'text_coverage':None,'errors':0}
+    historical={'version':'v22','status':'архив','total':69,'recall_pct':85.11,'agreement_pct':45.2,'total_seconds':639.47,'model_seconds':None,'all_requests':None,'processed':69,'expert_total':94,'candidate_matches':87,'raw_matches':83,'matched':80,'accepted_total':177,'additional':97,'primary_matched':None,'primary_total':None,'mean_seconds':9.27,'request_count':69,'text_coverage':None,'errors':0}
     b.save(results/'v23_comparison.json',[{'run':'historical_v22_qwen',**historical},*rows])
     h.append('<tr><td>Qwen — исторический v22</td>'+''.join('<td>'+html.escape(str(historical[k]) if historical[k] is not None else '—')+'</td>' for k in cols)+'</tr>')
     for r in rows:
+        for k in cols:r.setdefault(k,None)
         n=html.escape(r['run']);h.append(f'<tr><td><a href="{n}/report.html">{n}</a></td>'+''.join('<td>'+html.escape(str(round(r[k],3) if isinstance(r[k],float) else r[k] if r[k] is not None else '—'))+'</td>' for k in cols)+'</tr>')
     p=results/'v23_comparison.html';p.write_text(''.join(h)+'</table>',encoding='utf8');webbrowser.open(p.as_uri())
 
