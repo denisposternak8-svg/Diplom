@@ -38,7 +38,7 @@ def prepare():
     print('Ollama:',m['name'],m['digest'])
     return m
 def bench(backend,api,model,fingerprint,run_prefix,patent=False):
-    folder=RESULTS/(run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
+    folder=RESULTS/('r04_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
     b.save(folder/'model_identity.json',{'model':model,'fingerprint':fingerprint})
     cmd=[sys.executable,ROOT/('patent232.py' if patent=='filtered' else 'patent231.py' if patent=='direct' else 'patent23.py' if patent else 'benchmark.py'),'--backend',backend,'--api',api,'--model',model,'--run',folder.name]
     if patent:cmd+=['--identity',fingerprint]
@@ -70,7 +70,10 @@ def main():
     if mode!='report':
         m=prepare()
         for key,patent in [('50',False),('23',True),('231','direct'),('232','filtered')]:
-            if mode not in ('all',key):continue
+            if mode=='all' and key=='231':continue
+            if mode=='pair':
+                if key not in ('23','232'):continue
+            elif mode not in ('all',key):continue
             print('Starting',key,flush=True)
             bench('ollama','http://127.0.0.1:11434',m['name'],m['digest'],{'50':'qwen35_base','23':'v23_qwen35','231':'v231_qwen35','232':'v232_qwen35'}[key],patent)
 

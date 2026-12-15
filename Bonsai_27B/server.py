@@ -47,7 +47,7 @@ def prepare():
         b.save(stamp,release)
     else:print('OK PrismML runtime')
 def bench(backend,api,model,fingerprint,run_prefix,patent=False):
-    folder=RESULTS/(run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
+    folder=RESULTS/('r04_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
     b.save(folder/'model_identity.json',{'model':model,'fingerprint':fingerprint})
     cmd=[sys.executable,ROOT/('patent232.py' if patent=='filtered' else 'patent231.py' if patent=='direct' else 'patent23.py' if patent else 'benchmark.py'),'--backend',backend,'--api',api,'--model',model,'--run',folder.name]
     if patent:cmd+=['--identity',fingerprint]
@@ -104,7 +104,10 @@ def main():
     if mode!='report':
         m=prepare()
         for key,patent in [('50',False),('23',True),('231','direct'),('232','filtered')]:
-            if mode not in ('all',key):continue
+            if mode=='all' and key=='231':continue
+            if mode=='pair':
+                if key not in ('23','232'):continue
+            elif mode not in ('all',key):continue
             print('Starting',key,flush=True)
             config=(ROOT/'gpu_layers.txt').read_text(encoding='utf-8-sig').strip()
             levels=[99,32,16,0] if config=='auto' else [int(config)]
