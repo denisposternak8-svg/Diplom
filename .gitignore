@@ -13,3 +13,10 @@ __pycache__/
 .env
 checkpoint_local.json
 launch_settings.json
+results/
+results_*.zip
+hardware.json
+runtime/
+models/
+downloads/
+training/
