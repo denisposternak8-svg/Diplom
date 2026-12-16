@@ -19,7 +19,7 @@ def chunks(text,budget=14000):
         i=max(start+1,end-1)
     cov={'segments_total':len(segments),'segments_sent':len({k for p in out for k in p['sentences']}),'chars_total':sum(map(len,segments)),'chars_sent':sum(len(segments[int(k)-1]) for k in {k for p in out for k in p['sentences']}),'chunks':len(out)}
     return out,cov
-def request(model,payload,backend,limit=1800):
+def request(model,payload,backend,limit=3072):
     sc=common.schema(0);obj=sc['properties']['findings']['items'];obj['properties'].pop('pick');obj['required'].remove('pick')
     msg=[{'role':'system','content':PROMPT},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}]
     if backend=='ollama':return {'model':model,'messages':msg,'format':sc,'think':False,'stream':False,'options':{'temperature':0,'seed':42,'num_predict':limit,'num_ctx':16384}}
@@ -65,7 +65,7 @@ def run(model,backend,folder,generate,limit=None,identity=None,version=VERSION,s
                 except ValueError:
                     reason=raw.get('done_reason') if backend=='ollama' and isinstance(raw,dict) else raw.get('choices',[{}])[0].get('finish_reason') if backend=='llama' and isinstance(raw,dict) else None
                     if reason!='length':raise
-                    retry=request(model,payload,backend,limit=3000);rec['retry']={'request':retry};mt2=time.monotonic()
+                    retry=request(model,payload,backend,limit=4608);rec['retry']={'request':retry};mt2=time.monotonic()
                     try:raw2=generate(retry);rec['retry']['raw']=raw2
                     finally:rec['model_seconds']+=round(time.monotonic()-mt2,4)
                     items=common.parse(raw2,backend)

@@ -38,7 +38,7 @@ def prepare():
     print('Ollama:',m['name'],m['digest'])
     return m
 def bench(backend,api,model,fingerprint,run_prefix,patent=False):
-    folder=RESULTS/('r05_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
+    folder=RESULTS/('r06_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
     b.save(folder/'model_identity.json',{'model':model,'fingerprint':fingerprint})
     cmd=[sys.executable,ROOT/('patent232.py' if patent=='filtered' else 'patent231.py' if patent=='direct' else 'patent23.py' if patent else 'benchmark.py'),'--backend',backend,'--api',api,'--model',model,'--run',folder.name]
     if patent:cmd+=['--identity',fingerprint]
@@ -50,7 +50,7 @@ def compare():
     RESULTS.mkdir(exist_ok=True);rows=[]
     for p in sorted(RESULTS.glob('*/summary.json')):
         r=json.loads(p.read_text(encoding='utf8'))
-        if 'metrics' in r:rows.append({'run':p.parent.name,**r})
+        if not p.parent.name.startswith('smoke_') and 'metrics' in r:rows.append({'run':p.parent.name,**r})
     b.save(RESULTS/'comparison.json',rows)
     h=['<!doctype html><meta charset=utf-8><title>Model comparison</title><style>body{font:16px system-ui;margin:30px}td,th{padding:10px;border:1px solid #bbb}table{border-collapse:collapse}</style><h1>Сравнение без E5</h1><p>F1 слов — приближение, не экспертная физическая проверка. HF до/после отдельно от GGUF.</p><table><tr><th>Прогон</th><th>Обработано</th><th>Ошибки</th><th>с/запись</th>'+''.join('<th>'+x+' F1</th>' for x in b.FIELDS)+'</tr>']
     for r in rows:
@@ -89,11 +89,17 @@ def loaded():
 def lm_studio(mode):
     jobs = {'50':'benchmark', '23':'patent23', '231':'patent231', '232':'patent232'}
     keys = {'all':['50','23','232'], 'pair':['23','232']}.get(mode,[mode])
+    if mode=='smoke':
+        keys=['50','23']
     info = loaded()
     if mode == 'check':
         print('Проверено подключение. Для описаний нужно от 4096, для патентов рекомендуем 16384.')
         return
     fingerprint = hashlib.sha256(json.dumps(info,sort_keys=True).encode()).hexdigest()
+    import transport
+    strategy=transport.probe(API,info['instance'])
+    os.environ['DIPLOM_LMS_MODE']=strategy
+    fingerprint=hashlib.sha256((strategy+fingerprint).encode()).hexdigest()
     for key in keys:
         if loaded() != info:
             raise RuntimeError('Модель или настройки изменились между этапами.')
@@ -102,16 +108,20 @@ def lm_studio(mode):
             raise RuntimeError('Малый контекст. Для описаний установите 4096, для патентов 16384 в LM Studio.')
         if key!='50' and ctx < 16384:
             print('Контекст меньше 16384. Возможны ошибки на длинных запросах.')
-        folder = RESULTS / f"r05_lms_{EXPECTED.replace('.','_')}_{key}_{fingerprint[:10]}"
+        prefix='smoke_' if mode=='smoke' else ''
+        folder = RESULTS / f"{prefix}r06_lms_{EXPECTED.replace('.','_')}_{key}_{fingerprint[:10]}"
         folder.mkdir(exist_ok=True)
-        b.save(folder/'model_identity.json', info)
+        b.save(folder/'model_identity.json', dict(info,strategy=strategy))
         cmd = [sys.executable,'-B',ROOT/(jobs[key]+'.py'),'--backend','llama',
                '--api',API,'--model',info['instance'],'--run',folder.name]
         cmd += ['--context',str(ctx)] if key=='50' else ['--identity',fingerprint]
         print('Отчёт:',folder/'report.html',flush=True)
+        expected = 50 if key=='50' else 69
+        if mode=='smoke':
+            expected=5 if key=='50' else 3
+            cmd+=['--limit',str(expected)]
         run(cmd)
         summary = json.loads((folder/'summary.json').read_text(encoding='utf8'))
-        expected = 50 if key=='50' else 69
         if summary['errors'] or summary['processed'] != expected or summary['total'] != expected:
             raise RuntimeError(f"Этап {key} не завершён без ошибок. Проверьте {folder/'report.html'}")
         print('OK',key,expected,flush=True)
@@ -120,6 +130,8 @@ def main():
     RESULTS.mkdir(exist_ok=True)
     mode=sys.argv[1]
     backend=(ROOT/'backend.txt').read_text(encoding='utf-8-sig').strip().lower()
+    if mode=='smoke' and backend!='lmstudio':
+        raise RuntimeError('00_SMOKE requires lmstudio')
     if mode=='check':
         if backend=='lmstudio':lm_studio(mode)
         else:print('Проверка доступна только в режиме lmstudio.')
@@ -137,6 +149,11 @@ def main():
             print('Starting',key,flush=True)
             bench('ollama','http://127.0.0.1:11434',m['name'],m['digest'],{'50':'qwen35_base','23':'v23_qwen35','231':'v231_qwen35','232':'v232_qwen35'}[key],patent)
 
+    if mode=='smoke':
+        for f in RESULTS.glob('smoke_*/report.html'):
+            webbrowser.open(f.as_uri())
+        print('SMOKE OK: 5 + 3. Проверьте два отчёта. Полный тест запускается отдельно.')
+        return
     compare()
     import patent23
     patent23.compare_runs()

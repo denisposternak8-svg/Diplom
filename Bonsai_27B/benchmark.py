@@ -1,3 +1,4 @@
+import os,transport
 import argparse,json,re,time,statistics,hashlib,collections,html
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -15,13 +16,16 @@ def score(g,p):
     return {'exact':bool(a) and a==b,'token_f1':2*common/(len(a)+len(b)) if a or b else 0}
 def request(model,text,backend,context):
     msg=[{'role':'system','content':SYSTEM},{'role':'user','content':user_text(text)}]
-    if backend=='ollama':return {'model':model,'messages':msg,'format':SCHEMA,'stream':False,'think':False,'options':{'temperature':0,'seed':42,'num_predict':700,'num_ctx':context}}
-    return {'model':model,'messages':msg,'temperature':0,'seed':42,'max_tokens':700,'chat_template_kwargs':{'enable_thinking':False},'response_format':{'type':'json_schema','json_schema':{'name':'effect','schema':SCHEMA}}}
+    if backend=='ollama':return {'model':model,'messages':msg,'format':SCHEMA,'stream':False,'think':False,'options':{'temperature':0,'seed':42,'num_predict':2048,'num_ctx':context}}
+    return {'model':model,'messages':msg,'temperature':0,'seed':42,'max_tokens':2048,'chat_template_kwargs':{'enable_thinking':False},'response_format':{'type':'json_schema','json_schema':{'name':'effect','schema':SCHEMA}}}
 def call(api,backend,payload):
+    if backend=='llama' and os.getenv('DIPLOM_LMS_MODE'):
+        return transport.send(api,payload,os.environ['DIPLOM_LMS_MODE'])
     endpoint='/api/chat' if backend=='ollama' else '/v1/chat/completions'
     q=Request(api+endpoint,data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})
     with urlopen(q,timeout=1200) as r:return json.load(r)
 def parse(raw,backend):
+    transport.guard(raw)
     if backend=='ollama':
         if not raw.get('done') or raw.get('done_reason')!='stop':raise ValueError('Incomplete Ollama response')
         content=raw['message']['content']
@@ -43,6 +47,7 @@ def report(folder,rows):
     results=[json.loads((folder/f"{r['idfe']}.json").read_text(encoding='utf8')) for r in rows if (folder/f"{r['idfe']}.json").exists()]
     valid=[r for r in results if 'prediction' in r]
     summary={'processed':len(results),'total':len(rows),'valid':len(valid),'errors':len(results)-len(valid),'seconds':sum(r['seconds'] for r in results),'mean_seconds':statistics.mean(r['seconds'] for r in results) if results else None,'metrics':{k:{'exact':sum(r['metrics'][k]['exact'] for r in valid)/len(results) if results else None,'token_f1':sum(r['metrics'][k]['token_f1'] for r in valid)/len(results) if results else None} for k in FIELDS}}
+    summary.update(transport.diagnostics(results))
     save(folder/'summary.json',summary)
     e=lambda v:html.escape(str(v))
     parts=['<!doctype html><meta charset=utf-8><title>Тест без E5</title><style>body{font:16px system-ui;max-width:1120px;margin:30px auto}article{border:1px solid #ccc;padding:16px;margin:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}td,th{border:1px solid #ddd;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}</style><h1>Тест структуры ФЭ без E5</h1><p>Автоматическое совпадение слов не является оценкой физической правильности. Ошибки включены в знаменатель.</p><pre>'+e(json.dumps(summary,ensure_ascii=False,indent=2))+'</pre>']
@@ -51,7 +56,7 @@ def report(folder,rows):
         if 'prediction' in r:
             parts.append('<table><tr><th>Поле</th><th>Эталон</th><th>Ответ</th><th>F1 слов</th></tr>'+''.join(f'<tr><td>{k}</td><td>{e(r["gold"][k])}</td><td>{e(r["prediction"][k])}</td><td>{r["metrics"][k]["token_f1"]:.2f}</td></tr>' for k in FIELDS)+'</table>')
         else:parts.append('<p>Ошибка: '+e(r.get('error'))+'</p>')
-        parts.append('<details><summary>Сырой ответ</summary><pre>'+e(json.dumps(r.get('raw'),ensure_ascii=False,indent=2))+'</pre></details></article>')
+        parts.append('<details><summary>Сырой ответ</summary><pre>'+e(json.dumps([r.get('raw'),r.get('retry')],ensure_ascii=False,indent=2))+'</pre></details></article>')
     (folder/'report.html').write_text(''.join(parts),encoding='utf8')
 def main():
     a=argparse.ArgumentParser();a.add_argument('--backend',choices=['ollama','llama'],required=True);a.add_argument('--api',required=True);a.add_argument('--model',required=True);a.add_argument('--run',required=True);a.add_argument('--split',choices=['validation','test'],default='test');a.add_argument('--limit',type=int);a.add_argument('--context',type=int,default=4096);args=a.parse_args()
@@ -70,7 +75,17 @@ def main():
         if path.exists() and 'prediction' in json.loads(path.read_text(encoding='utf8')):continue
         payload=request(args.model,r['text'],args.backend,args.context);out={**r,'request':payload};t=time.monotonic()
         try:
-            out['raw']=call(api,args.backend,payload);out['prediction']=parse(out['raw'],args.backend);out['metrics']={k:score(r['gold'][k],out['prediction'][k]) for k in FIELDS}
+            out['raw']=raw=call(api,args.backend,payload)
+            transport.guard(raw)
+            reason=raw.get('done_reason') if args.backend=='ollama' else raw['choices'][0]['finish_reason']
+            if reason=='length':
+                retry=json.loads(json.dumps(payload))
+                if args.backend=='ollama':retry['options']['num_predict']=3072
+                else:retry['max_tokens']=3072
+                out['retry']={'request':retry}
+                out['retry']['raw']=raw=call(api,args.backend,retry)
+            out['prediction']=parse(raw,args.backend)
+            out['metrics']={k:score(r['gold'][k],out['prediction'][k]) for k in FIELDS}
         except Exception as exc:out['error']=str(exc)
         out['seconds']=round(time.monotonic()-t,3);save(path,out);report(folder,rows);print(f'{i}/{len(rows)} IDFE {r["idfe"]}: {out["seconds"]}s',flush=True)
         if 'error' in out:

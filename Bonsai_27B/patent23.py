@@ -173,12 +173,13 @@ class Index:
 def schema(n):
     fields={'pick':{'type':'integer','minimum':0,'maximum':n},'effect':{'type':'string','maxLength':160},'role':{'type':'string','enum':ROLES},'sentences':{'type':'array','items':{'type':'integer'},'minItems':1,'maxItems':5},'quote':{'type':'string','maxLength':280},'role_sentence':{'type':'integer','minimum':0},'role_quote':{'type':'string','maxLength':280}}
     return {'type':'object','properties':{'findings':{'type':'array','maxItems':16,'items':{'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}}},'required':['findings'],'additionalProperties':False}
-def request(model,payload,backend,limit=1800):
+def request(model,payload,backend,limit=3072):
     msg=[{'role':'system','content':PROMPT},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}];sc=schema(len(payload['cards']))
     if backend=='ollama':return {'model':model,'messages':msg,'format':sc,'think':False,'stream':False,'options':{'temperature':0,'seed':42,'num_predict':limit,'num_ctx':16384}}
     if backend=='hf':return {'messages':msg,'max_new_tokens':limit,'do_sample':False}
     return {'model':model,'messages':msg,'temperature':0,'seed':42,'max_tokens':limit,'chat_template_kwargs':{'enable_thinking':False},'response_format':{'type':'json_schema','json_schema':{'name':'findings','schema':sc}}}
 def parse(raw,backend):
+    b.transport.guard(raw)
     if backend=='hf':content=raw
     elif backend=='ollama':
         if not raw.get('done') or raw.get('done_reason')!='stop':raise ValueError('Incomplete Ollama response: '+str(raw.get('done_reason')))
@@ -189,6 +190,8 @@ def parse(raw,backend):
         content=c['message']['content']
     o=json.loads(content)
     if not isinstance(o,dict) or set(o)!={'findings'} or not isinstance(o['findings'],list):raise ValueError('Invalid findings')
+    if isinstance(raw,dict) and 'response_schema' in raw:
+        b.transport.check_schema(o,raw['response_schema'])
     return o['findings']
 def report(folder,plan,version="v23"):
     rs=[json.loads((folder/(r['patent']+'.json')).read_text(encoding='utf8')) for r in plan if (folder/(r['patent']+'.json')).is_file()]
@@ -209,7 +212,8 @@ def report(folder,plan,version="v23"):
         missed=n-match,recall_pct=round(100*match/n,2) if n else None,agreement_pct=round(100*match/total,2) if total else None,
         matched_patents=sum(bool(pairs(r,'expected_ids')&pairs(r,'accepted_ids')) for r in rs))
     findings=[f for r in rs for f in r.get('findings',[])]
-    summary.update(revision='r04',recovered_quotes=sum(bool(f.get('proposed_id') and f.get('recovered_sentence')) for f in findings),recovered_names=sum(bool(f.get('proposed_id') and f.get('mapping_method')) for f in findings))
+    summary.update(b.transport.diagnostics(attempts))
+    summary.update(revision='r06',recovered_quotes=sum(bool(f.get('proposed_id') and f.get('recovered_sentence')) for f in findings),recovered_names=sum(bool(f.get('proposed_id') and f.get('mapping_method')) for f in findings))
     b.save(folder/'summary.json',summary);e=lambda x:html.escape(str(x))
     h=['<!doctype html><meta charset=utf-8><title>'+e(version)+'</title><style>body{font:16px system-ui;max-width:1200px;margin:24px auto}article{border:1px solid #b9c0c8;padding:16px;margin:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:7px;border:1px solid #ccc;vertical-align:top}table{border-collapse:collapse;width:100%}</style><h1>'+e(version)+' — патенты без E5</h1><p>Совпадение с разметкой — не подтверждение роли или физической корректности. Основные эффекты отдельно; дополнительные требуют экспертной проверки.</p><pre>'+e(json.dumps(summary,ensure_ascii=False,indent=2))+'</pre>']
     h.append(f"<h2>{summary['status']} · успешно {len(rs)}/{len(plan)} · ошибок {summary['errors']}</h2><p>Совпало с экспертами {match}/{n} · среди принятых {match}/{total} · вне разметки {total-match} · пропущено {n-match}</p><p>Метрики и среднее время рассчитаны по полностью обработанным патентам. Все попытки запросов с учётом сбоев — {summary['all_requests']}, время обращений к модели — {summary['all_model_seconds']} с.</p>")
@@ -249,7 +253,7 @@ def run(model,backend,folder,generate,limit=None,identity=None):
             except ValueError:
                 reason=raw.get('done_reason') if backend=='ollama' else raw['choices'][0].get('finish_reason') if backend=='llama' else None
                 if reason!='length':raise
-                retry=request(model,payload,backend,limit=3000);r['retry']={'request':retry};mt=time.monotonic()
+                retry=request(model,payload,backend,limit=4608);r['retry']={'request':retry};mt=time.monotonic()
                 try:raw2=generate(retry);r['retry']['raw']=raw2
                 finally:r['model_seconds']+=round(time.monotonic()-mt,4)
                 items=parse(raw2,backend)
@@ -268,7 +272,7 @@ def compare_runs():
     results=ROOT/'results';results.mkdir(exist_ok=True);rows=[]
     for f in sorted(results.glob('*/summary.json')):
         r=json.loads(f.read_text(encoding='utf8'))
-        if r.get('version') in ('v23','v23.1','v23.2'):rows.append({'run':f.parent.name,**r})
+        if not f.parent.name.startswith('smoke_') and r.get('version') in ('v23','v23.1','v23.2'):rows.append({'run':f.parent.name,**r})
     cols=['version','status','processed','total','recall_pct','agreement_pct','total_seconds','model_seconds','all_requests','expert_total','candidate_matches','raw_matches','matched','accepted_total','additional','primary_matched','primary_total','mean_seconds','request_count','text_coverage','errors']
     h=['<!doctype html><meta charset=utf-8><title>v23 comparison</title><style>body{font:16px system-ui;margin:24px}th,td{padding:8px;border:1px solid #bbb}table{border-collapse:collapse}</style><h1>v22 / v23 / v23.1 / v23.2 — сравнение на 69 патентах</h1><p>v22 Qwen/E5: 69/69, 87/94 кандидаты, 83/94 выбраны, 80/94 с текстовой опорой, 177 находок, 97 вне разметки, 9,27 с/патент. Роли v22 не сопоставимы с новым основным подмножеством. Сравнение влияния LoRA — HF base/after.</p><table><tr><th>Прогон</th>'+''.join('<th>'+k+'</th>' for k in cols)+'</tr>']
     historical={'version':'v22','status':'архив','total':69,'recall_pct':85.11,'agreement_pct':45.2,'total_seconds':639.47,'model_seconds':None,'all_requests':None,'processed':69,'expert_total':94,'candidate_matches':87,'raw_matches':83,'matched':80,'accepted_total':177,'additional':97,'primary_matched':None,'primary_total':None,'mean_seconds':9.27,'request_count':69,'text_coverage':None,'errors':0}
