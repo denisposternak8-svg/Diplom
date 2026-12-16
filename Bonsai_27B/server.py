@@ -47,7 +47,7 @@ def prepare():
         b.save(stamp,release)
     else:print('OK PrismML runtime')
 def bench(backend,api,model,fingerprint,run_prefix,patent=False):
-    folder=RESULTS/('r04_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
+    folder=RESULTS/('r05_'+run_prefix+'_'+hashlib.sha256(fingerprint.encode()).hexdigest()[:10]);folder.mkdir(parents=True,exist_ok=True)
     b.save(folder/'model_identity.json',{'model':model,'fingerprint':fingerprint})
     cmd=[sys.executable,ROOT/('patent232.py' if patent=='filtered' else 'patent231.py' if patent=='direct' else 'patent23.py' if patent else 'benchmark.py'),'--backend',backend,'--api',api,'--model',model,'--run',folder.name]
     if patent:cmd+=['--identity',fingerprint]
@@ -98,10 +98,70 @@ def pack():
             if p.suffix in ('.html','.json'):z.write(p,p.relative_to(ROOT))
     target.with_suffix('.tmp').replace(target)
     print(target)
+API = 'http://127.0.0.1:1234'
+EXPECTED = 'ternary-bonsai-2.5-27b'
+LEGACY = 'prism'
+
+def loaded():
+    try:
+        models = get(API + '/api/v1/models')['models']
+    except Exception as exc:
+        raise RuntimeError(f'Проверьте Local Server в LM Studio на {API} и доступ без токена. {exc}') from exc
+    active = [(m, inst) for m in models if m.get('type') != 'embedding'
+              for inst in m.get('loaded_instances', [])]
+    matches = [(m, inst) for m, inst in active
+               if m['key'].lower().split('/')[-1].startswith(EXPECTED)]
+    if len(matches) != 1:
+        raise RuntimeError(f"Загрузите один экземпляр {EXPECTED} в LM Studio. Активны: {[i['id'] for _,i in active]}")
+    m, inst = matches[0]
+    info = {k:m.get(k) for k in ('key','format','quantization','size_bytes','params_string')}
+    info.update(instance=inst['id'], config=inst.get('config') or {}, api=API)
+    ctx = info['config'].get('context_length',0)
+    print(f"LM Studio: {inst['id']} | {m['key']} | context {ctx}", flush=True)
+    return info
+
+def lm_studio(mode):
+    jobs = {'50':'benchmark', '23':'patent23', '231':'patent231', '232':'patent232'}
+    keys = {'all':['50','23','232'], 'pair':['23','232']}.get(mode,[mode])
+    info = loaded()
+    if mode == 'check':
+        print('Проверено подключение. Для описаний нужно от 4096, для патентов рекомендуем 16384.')
+        return
+    fingerprint = hashlib.sha256(json.dumps(info,sort_keys=True).encode()).hexdigest()
+    for key in keys:
+        if loaded() != info:
+            raise RuntimeError('Модель или настройки изменились между этапами.')
+        ctx = info['config'].get('context_length') or 0
+        if ctx < (4096 if key=='50' else 8192):
+            raise RuntimeError('Малый контекст. Для описаний установите 4096, для патентов 16384 в LM Studio.')
+        if key!='50' and ctx < 16384:
+            print('Контекст меньше 16384. Возможны ошибки на длинных запросах.')
+        folder = RESULTS / f"r05_lms_{EXPECTED.replace('.','_')}_{key}_{fingerprint[:10]}"
+        folder.mkdir(exist_ok=True)
+        b.save(folder/'model_identity.json', info)
+        cmd = [sys.executable,'-B',ROOT/(jobs[key]+'.py'),'--backend','llama',
+               '--api',API,'--model',info['instance'],'--run',folder.name]
+        cmd += ['--context',str(ctx)] if key=='50' else ['--identity',fingerprint]
+        print('Отчёт:',folder/'report.html',flush=True)
+        run(cmd)
+        summary = json.loads((folder/'summary.json').read_text(encoding='utf8'))
+        expected = 50 if key=='50' else 69
+        if summary['errors'] or summary['processed'] != expected or summary['total'] != expected:
+            raise RuntimeError(f"Этап {key} не завершён без ошибок. Проверьте {folder/'report.html'}")
+        print('OK',key,expected,flush=True)
+
 def main():
     RESULTS.mkdir(exist_ok=True)
     mode=sys.argv[1]
-    if mode!='report':
+    backend=(ROOT/'backend.txt').read_text(encoding='utf-8-sig').strip().lower()
+    if mode=='check':
+        if backend=='lmstudio':lm_studio(mode)
+        else:print('Проверка доступна только в режиме lmstudio.')
+        return
+    if mode!='report' and backend=='lmstudio':
+        lm_studio(mode)
+    elif mode!='report':
+        if backend!=LEGACY:raise ValueError('backend.txt: lmstudio / '+LEGACY)
         m=prepare()
         for key,patent in [('50',False),('23',True),('231','direct'),('232','filtered')]:
             if mode=='all' and key=='231':continue
@@ -124,4 +184,4 @@ def main():
 if __name__=='__main__':
     try:main()
     finally:
-        if RESULTS.exists():pack()
+        if sys.argv[1]!='check' and RESULTS.exists() and any(RESULTS.glob('*/summary.json')):pack()

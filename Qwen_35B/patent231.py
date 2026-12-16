@@ -46,6 +46,7 @@ def run(model,backend,folder,generate,limit=None,identity=None,version=VERSION,s
         if {k:v for k,v in old.items() if k!='index_startup_seconds'}!={k:v for k,v in conf.items() if k!='index_startup_seconds'}:raise RuntimeError('Run settings changed; choose a new folder')
     else:b.save(cp,conf)
     common.report(folder,plan,version)
+    failures=0
     for i,row in enumerate(plan,1):
         pid=row['patent'];file=folder/(pid+'.json');r=json.loads(file.read_text(encoding='utf8')) if file.exists() else None
         if r and r.get('completed') and not r.get('error'):continue
@@ -85,6 +86,13 @@ def run(model,backend,folder,generate,limit=None,identity=None,version=VERSION,s
             else:r.pop('error',None)
             r['completed']=len(r['chunks'])==len(payloads) and not r['chunk_errors'];b.save(file,r)
             print(f'{i}/{len(plan)} {pid} fragment {j}/{len(payloads)} {rec["total_seconds"]}s',flush=True)
+            if 'error' in rec:
+                print('Ошибка:', rec['error'],flush=True)
+                failures+=1
+                if failures>=3:
+                    common.report(folder,plan,version)
+                    raise RuntimeError('Три ошибки подряд. Проверьте сервер и контекст в LM Studio или настройки другого движка.')
+            else:failures=0
         common.report(folder,plan,version)
     return folder/'report.html'
 if __name__=='__main__':

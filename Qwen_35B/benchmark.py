@@ -64,6 +64,7 @@ def main():
     p=folder/'configuration.json'
     if p.exists() and json.loads(p.read_text(encoding='utf8'))!=conf:raise ValueError('Run configuration changed; choose new name')
     save(p,conf)
+    failures=0
     for i,r in enumerate(rows,1):
         path=folder/f"{r['idfe']}.json"
         if path.exists() and 'prediction' in json.loads(path.read_text(encoding='utf8')):continue
@@ -72,4 +73,9 @@ def main():
             out['raw']=call(api,args.backend,payload);out['prediction']=parse(out['raw'],args.backend);out['metrics']={k:score(r['gold'][k],out['prediction'][k]) for k in FIELDS}
         except Exception as exc:out['error']=str(exc)
         out['seconds']=round(time.monotonic()-t,3);save(path,out);report(folder,rows);print(f'{i}/{len(rows)} IDFE {r["idfe"]}: {out["seconds"]}s',flush=True)
+        if 'error' in out:
+            print('Ошибка:', out['error'],flush=True)
+            failures+=1
+            if failures>=3:raise RuntimeError('Три ошибки подряд. Проверьте сервер и контекст в LM Studio или настройки другого движка.')
+        else:failures=0
 if __name__=='__main__':main()

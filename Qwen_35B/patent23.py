@@ -233,6 +233,7 @@ def run(model,backend,folder,generate,limit=None,identity=None):
         if {k:v for k,v in old.items() if k!='index_startup_seconds'}!={k:v for k,v in conf.items() if k!='index_startup_seconds'}:raise RuntimeError('Run settings differ; use new folder')
     else:b.save(p,conf)
     report(folder,plan)
+    failures=0
     for i,row in enumerate(plan,1):
         pid=row['patent'];file=folder/(pid+'.json')
         prior=json.loads(file.read_text(encoding='utf8')) if file.exists() else None
@@ -256,6 +257,11 @@ def run(model,backend,folder,generate,limit=None,identity=None):
             r['selected_ids']=sorted({f['selected_id'] for f in r['findings'] if f.get('selected_id')});r['accepted_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id')});r['primary_ids']=sorted({f['proposed_id'] for f in r['findings'] if f.get('proposed_id') and f.get('role')=='основной' and f.get('role_supported') and not f.get('role_conflict')})
         except Exception as exc:r['error']=str(exc)
         r['total_seconds']=round(time.monotonic()-t,3);b.save(file,r);report(folder,plan);print(f'{i}/{len(plan)} {pid}: {r["total_seconds"]}s',flush=True)
+        if 'error' in r:
+            print('Ошибка:', r['error'],flush=True)
+            failures+=1
+            if failures>=3:raise RuntimeError('Три ошибки подряд. Проверьте сервер и контекст в LM Studio или настройки другого движка.')
+        else:failures=0
     return folder/'report.html'
 def compare_runs():
     import webbrowser
