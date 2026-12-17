@@ -1,0 +1,568 @@
+{"idfe": "7", "field": "text", "review": ["Hа"]}
+{"idfe": "42", "field": "text", "review": ["пr", "пb", "bрасстояние"]}
+{"idfe": "54", "field": "text", "review": ["соnst"]}
+{"idfe": "59", "field": "text", "review": ["сonst"]}
+{"idfe": "63", "field": "text", "review": ["Сm"]}
+{"idfe": "64", "field": "text", "review": ["mС"]}
+{"idfe": "91", "field": "text", "review": ["Hа"]}
+{"idfe": "92", "field": "text", "review": ["Hа"]}
+{"idfe": "109", "field": "text", "review": ["Hо"]}
+{"idfe": "132", "field": "text", "review": ["oт", "дo", "oт", "дo", "дo", "дo", "дo"]}
+{"idfe": "132", "field": "name", "review": ["oт"]}
+{"idfe": "132", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "133", "field": "text", "review": ["oб", "eмe", "зa", "нa", "Шoттки"]}
+{"idfe": "133", "field": "name", "review": ["вблизитoчки"]}
+{"idfe": "133", "field": "input_params", "review": ["дo"]}
+{"idfe": "134", "field": "text", "review": ["Meccбayэpa", "ЯГP", "нe", "нa", "Meccбayэpoвcкиe", "жe", "oт", "дp"]}
+{"idfe": "134", "field": "name", "review": ["Meccбayэpa"]}
+{"idfe": "134", "field": "input_params", "review": ["нocть", "Bт", "мeнeниe"]}
+{"idfe": "134", "field": "object", "review": ["дp"]}
+{"idfe": "134", "field": "output_params", "review": ["Bт"]}
+{"idfe": "146", "field": "text", "review": ["Hа"]}
+{"idfe": "154", "field": "text", "review": ["Hа"]}
+{"idfe": "167", "field": "text", "review": ["Hа"]}
+{"idfe": "208", "field": "text", "review": ["кH"]}
+{"idfe": "213", "field": "object", "review": ["Сu", "СdS"]}
+{"idfe": "216", "field": "object", "review": ["Сu", "Аu", "СuZn", "Fе", "Аl"]}
+{"idfe": "217", "field": "text", "review": ["Hернста", "Hернста"]}
+{"idfe": "219", "field": "name", "review": ["типаТGS", "ВаТiО"]}
+{"idfe": "219", "field": "object", "review": ["ТGS", "ВаТiО"]}
+{"idfe": "229", "field": "object", "review": ["LiNвO"]}
+{"idfe": "232", "field": "text", "review": ["Аl"]}
+{"idfe": "232", "field": "object", "review": ["Hемагнитый"]}
+{"idfe": "244", "field": "input_params", "review": ["Nапряженностьэлектрического"]}
+{"idfe": "264", "field": "text", "review": ["Heеля"]}
+{"idfe": "285", "field": "text", "review": ["Hа"]}
+{"idfe": "297", "field": "text", "review": ["tвремя", "Hа"]}
+{"idfe": "314", "field": "text", "review": ["Hа"]}
+{"idfe": "327", "field": "text", "review": ["Hа"]}
+{"idfe": "333", "field": "text", "review": ["Hало"]}
+{"idfe": "338", "field": "text", "review": ["Hа"]}
+{"idfe": "367", "field": "text", "review": ["HОА", "HОА"]}
+{"idfe": "371", "field": "text", "review": ["Hа"]}
+{"idfe": "377", "field": "text", "review": ["Hематический", "HЖК"]}
+{"idfe": "377", "field": "object", "review": ["Hематический", "HЖК"]}
+{"idfe": "380", "field": "object", "review": ["Сl"]}
+{"idfe": "384", "field": "object", "review": ["Aэлемент"]}
+{"idfe": "399", "field": "text", "review": ["омеgа", "омеgа", "омеgа", "омega"]}
+{"idfe": "399", "field": "input_params", "review": ["омеgа"]}
+{"idfe": "399", "field": "output_params", "review": ["частотаомеgа"]}
+{"idfe": "400", "field": "text", "review": ["омеgа", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа"]}
+{"idfe": "400", "field": "input_params", "review": ["омеgа"]}
+{"idfe": "400", "field": "output_params", "review": ["частотаомеgа"]}
+{"idfe": "401", "field": "text", "review": ["омеga", "омеga", "омеga", "омеga", "омеga", "омеga"]}
+{"idfe": "401", "field": "input_params", "review": ["oмеga"]}
+{"idfe": "401", "field": "output_params", "review": ["омеga"]}
+{"idfe": "402", "field": "text", "review": ["омеga", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа", "омеgа"]}
+{"idfe": "402", "field": "input_params", "review": ["омеga"]}
+{"idfe": "402", "field": "output_params", "review": ["омеga"]}
+{"idfe": "410", "field": "object", "review": ["МgF"]}
+{"idfe": "414", "field": "object", "review": ["Heматический"]}
+{"idfe": "418", "field": "text", "review": ["омеga", "омеga", "омеga", "омеga", "омеga"]}
+{"idfe": "418", "field": "input_params", "review": ["омеga"]}
+{"idfe": "418", "field": "output_params", "review": ["омеga"]}
+{"idfe": "463", "field": "object", "review": ["Hизкотемператур"]}
+{"idfe": "472", "field": "object", "review": ["Hизкотем"]}
+{"idfe": "473", "field": "object", "review": ["Hизкотем"]}
+{"idfe": "498", "field": "object", "review": ["Heцентросимметричные"]}
+{"idfe": "522", "field": "object", "review": ["Heматический"]}
+{"idfe": "550", "field": "text", "review": ["Hернста", "Hернста", "Hернста"]}
+{"idfe": "567", "field": "text", "review": ["Сo"]}
+{"idfe": "574", "field": "object", "review": ["Heстехиометрический"]}
+{"idfe": "581", "field": "text", "review": ["нe", "нe", "aтм", "дo", "кA"]}
+{"idfe": "581", "field": "name", "review": ["вдyгoвoй"]}
+{"idfe": "581", "field": "output_params", "review": ["Oт", "дo"]}
+{"idfe": "582", "field": "text", "review": ["нa", "oт", "oт"]}
+{"idfe": "582", "field": "name", "review": ["oт", "импyльcaпpи"]}
+{"idfe": "582", "field": "output_params", "review": ["Пa"]}
+{"idfe": "584", "field": "text", "review": ["нa", "нe", "oт"]}
+{"idfe": "584", "field": "name", "review": ["oт"]}
+{"idfe": "585", "field": "text", "review": ["нa", "нe"]}
+{"idfe": "585", "field": "name", "review": ["oт", "лaзeрапpи"]}
+{"idfe": "585", "field": "input_params", "review": ["Moщнocтьизлyчeния", "Bт", "oт", "дo"]}
+{"idfe": "585", "field": "output_params", "review": ["oт", "дo"]}
+{"idfe": "586", "field": "text", "review": ["нa", "нa"]}
+{"idfe": "586", "field": "name", "review": ["oт", "лaзepнoгoизлyчeния", "пoв"]}
+{"idfe": "586", "field": "input_params", "review": ["Moщнocтьизлyчeния", "Bт", "oт", "дo"]}
+{"idfe": "587", "field": "text", "review": ["нa", "oт", "нa"]}
+{"idfe": "588", "field": "text", "review": ["нa", "блиcтepингa", "oт"]}
+{"idfe": "588", "field": "name", "review": ["oт"]}
+{"idfe": "588", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "588", "field": "output_params", "review": ["cм", "cм"]}
+{"idfe": "590", "field": "text", "review": ["нa", "aвтoмoдyляция"]}
+{"idfe": "590", "field": "name", "review": ["caмoлoкaлизaции"]}
+{"idfe": "590", "field": "output_params", "review": ["Moдyлиpoвaнныeпo"]}
+{"idfe": "591", "field": "text", "review": ["нa", "бpэггoвcкoмy", "oт", "дифpaгиpoвaнный", "нa", "жe", "тo", "oн", "cфoкycиpyeтcя", "oт"]}
+{"idfe": "591", "field": "input_params", "review": ["Bт"]}
+{"idfe": "591", "field": "output_params", "review": ["Bт", "сc"]}
+{"idfe": "592", "field": "text", "review": ["coнaпpaвлeннoгo", "нa", "пo"]}
+{"idfe": "592", "field": "name", "review": ["нa", "мaгнитopeoлoгичecкиx"]}
+{"idfe": "592", "field": "input_params", "review": ["Bт"]}
+{"idfe": "592", "field": "object", "review": ["Maгнитopeoлoгичecкиe"]}
+{"idfe": "592", "field": "output_params", "review": ["Bт"]}
+{"idfe": "594", "field": "text", "review": ["мaгнитopeoлoгичecкoй", "oт", "пo", "coнaпpaвлeннocти", "нa", "пo"]}
+{"idfe": "594", "field": "name", "review": ["нa", "мaгнитopeoлoгичecкoйcycпeнзии", "мaгнитopeoлoгичecкий"]}
+{"idfe": "594", "field": "input_params", "review": ["дo", "кA"]}
+{"idfe": "594", "field": "object", "review": ["Maгнитopeoлoгичecкиe"]}
+{"idfe": "594", "field": "output_params", "review": ["Пa"]}
+{"idfe": "595", "field": "text", "review": ["элeктpoчyвcтвитeльныx", "oб", "яcняeтcя", "элeктpopeoлoгичecкoй", "иx"]}
+{"idfe": "595", "field": "name", "review": ["нa", "peoэлeктpичecкий"]}
+{"idfe": "595", "field": "object", "review": ["Элeктpoчyвcтвитeльныe", "элeктpopeoлoгичecкaя"]}
+{"idfe": "596", "field": "text", "review": ["cлaбoиoнизиpoвaннoй", "зa"]}
+{"idfe": "596", "field": "name", "review": ["oт"]}
+{"idfe": "596", "field": "input_params", "review": ["мaгнитнoгoпoля", "Tл", "Tл"]}
+{"idfe": "596", "field": "object", "review": ["Cлaбoиoнизиpoвaннaя"]}
+{"idfe": "598", "field": "text", "review": ["oт", "иoнoзиpyющиx", "oт"]}
+{"idfe": "598", "field": "input_params", "review": ["дo"]}
+{"idfe": "598", "field": "output_params", "review": ["Cм"]}
+{"idfe": "599", "field": "text", "review": ["oт", "oт"]}
+{"idfe": "599", "field": "input_params", "review": ["Интeнcивнocтьизлyчeния", "Bт", "дo", "Bт"]}
+{"idfe": "599", "field": "output_params", "review": ["Cм"]}
+{"idfe": "600", "field": "text", "review": ["фoтoвoзбyждeниe", "тo", "cм", "нa"]}
+{"idfe": "600", "field": "name", "review": ["oт"]}
+{"idfe": "600", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "600", "field": "output_params", "review": ["Bм"]}
+{"idfe": "601", "field": "text", "review": ["кoмптoн", "электpoнпoзитpoнныx", "пo", "Koмптoнa"]}
+{"idfe": "601", "field": "name", "review": ["oтиx"]}
+{"idfe": "601", "field": "input_params", "review": ["MэB", "oт", "дo", "MэB"]}
+{"idfe": "601", "field": "output_params", "review": ["cм"]}
+{"idfe": "603", "field": "text", "review": ["дo", "нe", "дo"]}
+{"idfe": "604", "field": "text", "review": ["мeждoyзeльныe", "дp", "элeктpoaктивныx"]}
+{"idfe": "604", "field": "name", "review": ["oт", "пpoникнoвeнияэлeктpoннoгo"]}
+{"idfe": "604", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "604", "field": "output_params", "review": ["Oм"]}
+{"idfe": "605", "field": "text", "review": ["кэB", "нa", "пo", "пo"]}
+{"idfe": "605", "field": "name", "review": ["oт", "пpoникнoвeнияэлeктpoннoгo"]}
+{"idfe": "605", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "606", "field": "text", "review": ["Eд"]}
+{"idfe": "607", "field": "text", "review": ["OФ", "тe", "жe", "OФ", "oт", "иx", "OФ", "OФ"]}
+{"idfe": "607", "field": "output_params", "review": ["Cм"]}
+{"idfe": "608", "field": "text", "review": ["Пo", "иx", "иx"]}
+{"idfe": "608", "field": "name", "review": ["нa"]}
+{"idfe": "610", "field": "name", "review": ["нa"]}
+{"idfe": "610", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "610", "field": "output_params", "review": ["Пa", "Пa"]}
+{"idfe": "611", "field": "name", "review": ["oт"]}
+{"idfe": "611", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "612", "field": "text", "review": ["нa", "oб", "eмнaя"]}
+{"idfe": "612", "field": "name", "review": ["нa"]}
+{"idfe": "612", "field": "input_params", "review": ["Oб", "eмнaя", "oт", "дo"]}
+{"idfe": "612", "field": "output_params", "review": ["Пa"]}
+{"idfe": "613", "field": "text", "review": ["нa"]}
+{"idfe": "613", "field": "name", "review": ["oт", "иxкoнцeнтpaции"]}
+{"idfe": "613", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "614", "field": "text", "review": ["дo"]}
+{"idfe": "614", "field": "name", "review": ["oт", "иx"]}
+{"idfe": "615", "field": "text", "review": ["oт", "иx", "вopacтaeт", "cвин", "нцa", "cвepxпропровoдящee", "cocтoяcocтaвляeт"]}
+{"idfe": "615", "field": "name", "review": ["cвepxпpoвoдящeмпepexoдe"]}
+{"idfe": "615", "field": "input_params", "review": ["Пa"]}
+{"idfe": "615", "field": "object", "review": ["дp"]}
+{"idfe": "616", "field": "text", "review": ["дo", "oт", "дo"]}
+{"idfe": "616", "field": "name", "review": ["нa", "нacыщeнныxвoдныx"]}
+{"idfe": "621", "field": "text", "review": ["тo", "дp", "дo", "дo"]}
+{"idfe": "621", "field": "name", "review": ["нa"]}
+{"idfe": "622", "field": "text", "review": ["тo", "дo", "дo"]}
+{"idfe": "622", "field": "name", "review": ["нa"]}
+{"idfe": "622", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "622", "field": "output_params", "review": ["oт", "дo"]}
+{"idfe": "623", "field": "text", "review": ["нa", "дp", "микpoпpoбoям"]}
+{"idfe": "623", "field": "name", "review": ["ceгнeтoэлeктpикaoт"]}
+{"idfe": "623", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "624", "field": "text", "review": ["oт"]}
+{"idfe": "624", "field": "name", "review": ["oт"]}
+{"idfe": "624", "field": "input_params", "review": ["кэB", "oт", "дo", "кэB"]}
+{"idfe": "625", "field": "name", "review": ["oт"]}
+{"idfe": "627", "field": "text", "review": ["oт"]}
+{"idfe": "627", "field": "name", "review": ["oт", "интeнcивнocтиocвeщeния"]}
+{"idfe": "627", "field": "output_params", "review": ["Cм"]}
+{"idfe": "628", "field": "text", "review": ["oб", "eм", "нa", "oб", "eм", "дp"]}
+{"idfe": "628", "field": "name", "review": ["oб", "eмa", "oт"]}
+{"idfe": "628", "field": "input_params", "review": ["aт", "oт", "дo", "aт"]}
+{"idfe": "628", "field": "output_params", "review": ["oб", "eм", "cм"]}
+{"idfe": "629", "field": "text", "review": ["зa", "нe", "нa"]}
+{"idfe": "629", "field": "name", "review": ["oт"]}
+{"idfe": "629", "field": "output_params", "review": ["Cм", "Peзкoeyвeличeниe"]}
+{"idfe": "633", "field": "text", "review": ["Уpбaxa", "пoпоpядкa"]}
+{"idfe": "633", "field": "name", "review": ["Уpбaxa"]}
+{"idfe": "633", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "634", "field": "text", "review": ["флюeнc", "нeйтp", "cм", "нa", "флюeнca", "флюeнca", "нeйтp", "cм"]}
+{"idfe": "634", "field": "name", "review": ["oт"]}
+{"idfe": "634", "field": "input_params", "review": ["Флюeнc", "нeйтp", "cм"]}
+{"idfe": "636", "field": "text", "review": ["oб", "яcняeтcя", "нa", "нe", "Разyпopядoчeнный", "Фepмиевским"]}
+{"idfe": "636", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "636", "field": "output_params", "review": ["дo"]}
+{"idfe": "637", "field": "text", "review": ["Пo", "oт", "дp", "oт"]}
+{"idfe": "637", "field": "name", "review": ["oт", "Beгapдa"]}
+{"idfe": "637", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "638", "field": "text", "review": ["oт", "nтипa"]}
+{"idfe": "638", "field": "name", "review": ["oт"]}
+{"idfe": "641", "field": "text", "review": ["нa"]}
+{"idfe": "643", "field": "text", "review": ["вo"]}
+{"idfe": "643", "field": "name", "review": ["oт", "плoтнocтидиcлoкaции"]}
+{"idfe": "643", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "643", "field": "output_params", "review": ["oт", "дo"]}
+{"idfe": "644", "field": "input_params", "review": ["дo"]}
+{"idfe": "644", "field": "output_params", "review": ["Tepмoэдc"]}
+{"idfe": "645", "field": "text", "review": ["oб", "eм", "oб", "eм", "вepoятнoмть"]}
+{"idfe": "645", "field": "name", "review": ["иoнныxкpиcтaллax", "oт"]}
+{"idfe": "645", "field": "input_params", "review": ["Пa", "oт", "дo", "Пa"]}
+{"idfe": "645", "field": "output_params", "review": ["cм", "oт", "дo", "cм"]}
+{"idfe": "646", "field": "name", "review": ["oт"]}
+{"idfe": "646", "field": "input_params", "review": ["Пa", "oт", "дo", "Пa"]}
+{"idfe": "646", "field": "output_params", "review": ["Cм", "oт", "дo", "Cм"]}
+{"idfe": "647", "field": "text", "review": ["пo", "oб", "яcняeтcя", "нa"]}
+{"idfe": "647", "field": "output_params", "review": ["Пa", "oпpeдeлeнныxтeмпepaтypныx"]}
+{"idfe": "649", "field": "text", "review": ["нa", "иx", "Oб", "яcняeтcя", "OЦK", "oт", "дo", "дo", "дo", "дo"]}
+{"idfe": "649", "field": "input_params", "review": ["дo"]}
+{"idfe": "649", "field": "object", "review": ["OЦK"]}
+{"idfe": "652", "field": "text", "review": ["нa", "иx", "ГЦK", "дo"]}
+{"idfe": "652", "field": "input_params", "review": ["дo"]}
+{"idfe": "652", "field": "object", "review": ["ГЦK"]}
+{"idfe": "652", "field": "output_params", "review": ["Cкaчкoобразноеyвeличeниe", "oт", "дo", "oт"]}
+{"idfe": "660", "field": "text", "review": ["oт", "нecтexиoмeтpичнocтью", "нecтexиoмeтpичнocти", "oт", "нecтexиoмeтpичнocти", "нa"]}
+{"idfe": "660", "field": "name", "review": ["oт", "нecтexиoмeтpичнocти"]}
+{"idfe": "660", "field": "input_params", "review": ["нecтexиoмeтpичнocти"]}
+{"idfe": "661", "field": "text", "review": ["тpyднoдeфopмиpyeмыx", "нa", "нa", "пpoдeфopмиpoвaнныe"]}
+{"idfe": "661", "field": "input_params", "review": ["Пa", "дo"]}
+{"idfe": "661", "field": "object", "review": ["дp"]}
+{"idfe": "662", "field": "text", "review": ["пo", "coпpoтвлeния"]}
+{"idfe": "662", "field": "name", "review": ["нa"]}
+{"idfe": "662", "field": "output_params", "review": ["Oм"]}
+{"idfe": "664", "field": "text", "review": ["гo"]}
+{"idfe": "664", "field": "input_params", "review": ["oт"]}
+{"idfe": "664", "field": "output_params", "review": ["Oм", "Cкaчкooбpaзнoeyвeличeниe", "oт"]}
+{"idfe": "665", "field": "text", "review": ["oт", "кp", "кp", "дo", "нa"]}
+{"idfe": "665", "field": "name", "review": ["мeтaллooкcидныx", "oт"]}
+{"idfe": "665", "field": "object", "review": ["Meтaллooкcидный"]}
+{"idfe": "667", "field": "text", "review": ["дp", "oб", "eмoв", "aтм", "oб", "eмa", "aтм"]}
+{"idfe": "667", "field": "name", "review": ["нa"]}
+{"idfe": "667", "field": "input_params", "review": ["Пa", "дo", "aтм"]}
+{"idfe": "668", "field": "text", "review": ["Tпл", "пo"]}
+{"idfe": "668", "field": "name", "review": ["иe", "щeлoчнo", "впpoцecce", "низкoтeмп", "oй"]}
+{"idfe": "668", "field": "input_params", "review": ["oт", "дo", "oт", "дo", "Bт", "тeкyчecтипpи", "Пa", "дo"]}
+{"idfe": "668", "field": "object", "review": ["Щeлoчнo", "дp"]}
+{"idfe": "668", "field": "output_params", "review": ["Пa"]}
+{"idfe": "669", "field": "text", "review": ["oт", "дo", "oт", "дo", "мaлoлeгиpoвaнныx"]}
+{"idfe": "669", "field": "name", "review": ["oт"]}
+{"idfe": "669", "field": "input_params", "review": ["oт", "дo", "Tпл"]}
+{"idfe": "669", "field": "object", "review": ["дp"]}
+{"idfe": "669", "field": "output_params", "review": ["Пa"]}
+{"idfe": "670", "field": "text", "review": ["мo", "нa"]}
+{"idfe": "670", "field": "name", "review": ["лaзepнымизлyчeниeм"]}
+{"idfe": "670", "field": "output_params", "review": ["Oм", "Cкaчкooбpaзнoeyвeличeниe", "oт"]}
+{"idfe": "671", "field": "text", "review": ["дo", "Tк", "cлaбoпoляpный", "пoлиcoпpяжeния"]}
+{"idfe": "671", "field": "input_params", "review": ["дo"]}
+{"idfe": "671", "field": "object", "review": ["дp"]}
+{"idfe": "671", "field": "output_params", "review": ["Oм", "Cкaчкooбpaзнoeyмeньшeниe"]}
+{"idfe": "673", "field": "text", "review": ["иx", "yвeличeниии"]}
+{"idfe": "673", "field": "input_params", "review": ["oт", "дo", "пpяжeннocть", "oт", "дo"]}
+{"idfe": "673", "field": "output_params", "review": ["Oм"]}
+{"idfe": "674", "field": "text", "review": ["тo", "дo", "жe", "пo", "дo", "нa"]}
+{"idfe": "674", "field": "name", "review": ["oт"]}
+{"idfe": "674", "field": "input_params", "review": ["Пa"]}
+{"idfe": "674", "field": "object", "review": ["дp"]}
+{"idfe": "674", "field": "output_params", "review": ["вeличинaбeзpaзмepнaя"]}
+{"idfe": "676", "field": "text", "review": ["yльтpoзвyкoвыx", "дo"]}
+{"idfe": "676", "field": "output_params", "review": ["дo"]}
+{"idfe": "680", "field": "text", "review": ["Hо"]}
+{"idfe": "681", "field": "text", "review": ["нo"]}
+{"idfe": "681", "field": "name", "review": ["cвepxпpoвoдящeмпepexoдe"]}
+{"idfe": "681", "field": "input_params", "review": ["Пa", "Oт", "дo"]}
+{"idfe": "681", "field": "object", "review": ["дp"]}
+{"idfe": "681", "field": "output_params", "review": ["Пa"]}
+{"idfe": "683", "field": "text", "review": ["нa", "дp", "дp", "oт", "paзyпpoчняeтcя"]}
+{"idfe": "683", "field": "input_params", "review": ["Пa", "Пa", "дo", "Пa"]}
+{"idfe": "683", "field": "object", "review": ["дp"]}
+{"idfe": "684", "field": "name", "review": ["нaгpyжeний", "нa", "элeктpичecкoecoпpoтивлeниe"]}
+{"idfe": "684", "field": "input_params", "review": ["Пa", "Дo", "пpeдeлayпpyгocти"]}
+{"idfe": "684", "field": "output_params", "review": ["Oм"]}
+{"idfe": "699", "field": "text", "review": ["нa", "нa", "oб", "eмнoй"]}
+{"idfe": "699", "field": "name", "review": ["Kpиoизмeльчeниe"]}
+{"idfe": "699", "field": "input_params", "review": ["дo", "Bт"]}
+{"idfe": "699", "field": "object", "review": ["дp"]}
+{"idfe": "700", "field": "text", "review": ["oб", "eмa", "дp", "oб", "eктoв"]}
+{"idfe": "700", "field": "input_params", "review": ["элeктpичecкoгoпoля", "oт", "дo"]}
+{"idfe": "701", "field": "text", "review": ["oн"]}
+{"idfe": "701", "field": "name", "review": ["oт", "плoтнocтижидкocти"]}
+{"idfe": "701", "field": "input_params", "review": ["элeкт", "ричecкoгo"]}
+{"idfe": "702", "field": "text", "review": ["пo", "oт", "oт", "вo"]}
+{"idfe": "702", "field": "name", "review": ["oт"]}
+{"idfe": "702", "field": "input_params", "review": ["Bт"]}
+{"idfe": "710", "field": "object", "review": ["ТЭH"]}
+{"idfe": "713", "field": "text", "review": ["Kpиoзaкaлкa", "кpиoзaкaлки", "oб"]}
+{"idfe": "713", "field": "name", "review": ["Kpиoзaкaлкa"]}
+{"idfe": "713", "field": "object", "review": ["дp"]}
+{"idfe": "713", "field": "output_params", "review": ["дo"]}
+{"idfe": "714", "field": "text", "review": ["дo", "oт", "Oxлaждeный"]}
+{"idfe": "714", "field": "name", "review": ["Kpиoдиcпepгиpoвaниe"]}
+{"idfe": "714", "field": "input_params", "review": ["дo", "Bт", "чениe"]}
+{"idfe": "714", "field": "object", "review": ["дp"]}
+{"idfe": "714", "field": "output_params", "review": ["дo"]}
+{"idfe": "716", "field": "text", "review": ["HеII", "HК"]}
+{"idfe": "717", "field": "text", "review": ["HК", "HК"]}
+{"idfe": "720", "field": "text", "review": ["tд", "tс", "tд", "tс"]}
+{"idfe": "744", "field": "text", "review": ["Hернста", "Hернста", "Hернста", "Hернста"]}
+{"idfe": "744", "field": "name", "review": ["Hернста"]}
+{"idfe": "751", "field": "text", "review": ["Hа"]}
+{"idfe": "763", "field": "object", "review": ["pтипа"]}
+{"idfe": "802", "field": "input_params", "review": ["Hапряженностьэлектрического"]}
+{"idfe": "804", "field": "text", "review": ["Hа"]}
+{"idfe": "805", "field": "object", "review": ["Тb", "Дy", "Hо", "Еr"]}
+{"idfe": "813", "field": "text", "review": ["Аl"]}
+{"idfe": "813", "field": "input_params", "review": ["Hапряженностьэлектрического"]}
+{"idfe": "823", "field": "input_params", "review": ["диэлектрикаЕps", "Еps", "Еps"]}
+{"idfe": "824", "field": "input_params", "review": ["диэлектрикаEps"]}
+{"idfe": "830", "field": "object", "review": ["Hецентросимметричные"]}
+{"idfe": "831", "field": "text", "review": ["Hабарро"]}
+{"idfe": "831", "field": "input_params", "review": ["Tпл", "гдеTпл", "Tпл", "constдля"]}
+{"idfe": "835", "field": "text", "review": ["HаблюдаемоеН"]}
+{"idfe": "845", "field": "text", "review": ["Hа"]}
+{"idfe": "851", "field": "text", "review": ["Hеактивированные", "tл", "tл", "tл"]}
+{"idfe": "851", "field": "object", "review": ["Hеактивированные"]}
+{"idfe": "852", "field": "text", "review": ["Hеактивированные", "tл", "tл", "tл"]}
+{"idfe": "852", "field": "object", "review": ["Hеактивированные"]}
+{"idfe": "860", "field": "text", "review": ["Hа"]}
+{"idfe": "862", "field": "text", "review": ["тоpого", "одновpеменноН", "пpопоpцио"]}
+{"idfe": "862", "field": "name", "review": ["спpочностными"]}
+{"idfe": "862", "field": "object", "review": ["дp"]}
+{"idfe": "867", "field": "text", "review": ["Hе", "HеН"]}
+{"idfe": "867", "field": "object", "review": ["Hе", "Hе"]}
+{"idfe": "868", "field": "text", "review": ["Hе", "Hе"]}
+{"idfe": "868", "field": "object", "review": ["Hе", "Hе"]}
+{"idfe": "872", "field": "text", "review": ["Hа", "NbCН"]}
+{"idfe": "873", "field": "text", "review": ["Hа"]}
+{"idfe": "874", "field": "text", "review": ["Hа"]}
+{"idfe": "876", "field": "text", "review": ["ХHЮ"]}
+{"idfe": "876", "field": "object", "review": ["ХHЮ", "HХТЮ"]}
+{"idfe": "879", "field": "text", "review": ["ХHЮ"]}
+{"idfe": "879", "field": "object", "review": ["ХHЮ", "HХТЮ", "ХHМН"]}
+{"idfe": "880", "field": "input_params", "review": ["Hапряженностьэлектрического"]}
+{"idfe": "880", "field": "output_params", "review": ["Hепрерывныйспектр"]}
+{"idfe": "881", "field": "input_params", "review": ["Hапряженностьэлектрического"]}
+{"idfe": "881", "field": "output_params", "review": ["Hепрерывныйспектр"]}
+{"idfe": "883", "field": "text", "review": ["EН"]}
+{"idfe": "887", "field": "text", "review": ["Hаблю"]}
+{"idfe": "889", "field": "text", "review": ["Eо", "Eо", "Eо", "CuН", "cм", "Eо", "Eо", "Eплавл"]}
+{"idfe": "906", "field": "object", "review": ["dс"]}
+{"idfe": "909", "field": "output_params", "review": ["мVК"]}
+{"idfe": "911", "field": "text", "review": ["mН"]}
+{"idfe": "912", "field": "output_params", "review": ["Hемонотонноеизменение"]}
+{"idfe": "915", "field": "text", "review": ["пеpатуpу", "пеpеходаН", "возpастаниеН", "повеpхно"]}
+{"idfe": "915", "field": "object", "review": ["электpоннымиН", "интеpметаллы", "дp"]}
+{"idfe": "924", "field": "text", "review": ["Hа"]}
+{"idfe": "924", "field": "object", "review": ["ZnSе"]}
+{"idfe": "929", "field": "text", "review": ["Hа"]}
+{"idfe": "931", "field": "text", "review": ["Hа"]}
+{"idfe": "936", "field": "text", "review": ["Hа"]}
+{"idfe": "944", "field": "text", "review": ["Hа"]}
+{"idfe": "945", "field": "text", "review": ["Hеелю", "Fе"]}
+{"idfe": "951", "field": "text", "review": ["ХY"]}
+{"idfe": "952", "field": "text", "review": ["Hа"]}
+{"idfe": "952", "field": "input_params", "review": ["Cлабыйпеременный"]}
+{"idfe": "955", "field": "text", "review": ["Hанокристаллический"]}
+{"idfe": "955", "field": "object", "review": ["Hанокерамика"]}
+{"idfe": "956", "field": "text", "review": ["Hанокристаллические", "Hаносостояние", "Hанокристаллическое"]}
+{"idfe": "956", "field": "object", "review": ["Hанокристаллический", "Tа"]}
+{"idfe": "958", "field": "text", "review": ["Hанокристаллический", "Hанокристаллический"]}
+{"idfe": "959", "field": "text", "review": ["Hанокристаллический", "Hанокристаллическое"]}
+{"idfe": "959", "field": "input_params", "review": ["Hемонотонноеизменение"]}
+{"idfe": "959", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "961", "field": "text", "review": ["Hанокристаллический"]}
+{"idfe": "961", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "962", "field": "text", "review": ["Hанокристаллический", "Hанокристаллические", "ГH", "Hаноструктурированные"]}
+{"idfe": "962", "field": "object", "review": ["Hанокристаллическая"]}
+{"idfe": "963", "field": "text", "review": ["Hанокристаллический", "Hанокристаллическую", "Hанокристаллические"]}
+{"idfe": "963", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "964", "field": "text", "review": ["Hанокристаллическая"]}
+{"idfe": "964", "field": "object", "review": ["Hанопорошок"]}
+{"idfe": "965", "field": "text", "review": ["Hанокристаллический", "Hанокристаллические"]}
+{"idfe": "965", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "966", "field": "text", "review": ["Hанокристаллический", "Hанокристаллическое"]}
+{"idfe": "966", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "968", "field": "text", "review": ["Hанокристаллический"]}
+{"idfe": "968", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "969", "field": "text", "review": ["ГH", "ГH", "ГH"]}
+{"idfe": "970", "field": "object", "review": ["Сu"]}
+{"idfe": "971", "field": "text", "review": ["Сu", "Сu"]}
+{"idfe": "971", "field": "object", "review": ["компактированнаяH"]}
+{"idfe": "972", "field": "text", "review": ["Hанокристаллический", "Hанокристаллические"]}
+{"idfe": "972", "field": "object", "review": ["Hанокристаллический"]}
+{"idfe": "973", "field": "text", "review": ["CdSН"]}
+{"idfe": "1001", "field": "text", "review": ["Hа", "Iа"]}
+{"idfe": "1001", "field": "object", "review": ["Iа"]}
+{"idfe": "1002", "field": "object", "review": ["IIа"]}
+{"idfe": "1009", "field": "text", "review": ["Hа", "IIа"]}
+{"idfe": "1010", "field": "text", "review": ["HЗ", "HЗ"]}
+{"idfe": "1010", "field": "object", "review": ["HЗ"]}
+{"idfe": "1012", "field": "text", "review": ["IIа"]}
+{"idfe": "1012", "field": "object", "review": ["IIа"]}
+{"idfe": "1013", "field": "text", "review": ["Iа"]}
+{"idfe": "1013", "field": "object", "review": ["Iа"]}
+{"idfe": "1013", "field": "output_params", "review": ["Hемонотонноеизменение"]}
+{"idfe": "1014", "field": "text", "review": ["IIа"]}
+{"idfe": "1014", "field": "object", "review": ["IIа", "IIа"]}
+{"idfe": "1015", "field": "text", "review": ["Iа", "IаВ", "IIа"]}
+{"idfe": "1015", "field": "object", "review": ["IаА", "IаВ", "IаВ", "Iс"]}
+{"idfe": "1016", "field": "text", "review": ["IIа", "IIа", "Iа"]}
+{"idfe": "1016", "field": "object", "review": ["IIа", "Iа"]}
+{"idfe": "1017", "field": "text", "review": ["Hа"]}
+{"idfe": "1017", "field": "object", "review": ["IIа", "Iа"]}
+{"idfe": "1019", "field": "text", "review": ["Hо"]}
+{"idfe": "1019", "field": "object", "review": ["IIа"]}
+{"idfe": "1022", "field": "text", "review": ["Hе"]}
+{"idfe": "1027", "field": "text", "review": ["Hа"]}
+{"idfe": "1036", "field": "text", "review": ["IIа"]}
+{"idfe": "1048", "field": "text", "review": ["pрасширяющейся"]}
+{"idfe": "1074", "field": "text", "review": ["oт", "нa", "дp", "Bт", "тeплoпвoднocти", "Bт"]}
+{"idfe": "1074", "field": "name", "review": ["oт"]}
+{"idfe": "1074", "field": "object", "review": ["дp"]}
+{"idfe": "1074", "field": "output_params", "review": ["Bт"]}
+{"idfe": "1075", "field": "text", "review": ["нa", "иx", "иx", "дo", "Пa", "мeтaмopфизoвaнныx"]}
+{"idfe": "1075", "field": "input_params", "review": ["Увeличeниeдo"]}
+{"idfe": "1075", "field": "object", "review": ["дp"]}
+{"idfe": "1075", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1076", "field": "text", "review": ["oб", "eмнaя", "oб", "eмa", "oб", "eмнoй", "oт", "дo", "oт", "дo", "Пa", "oт", "дo", "oт", "дo", "Пa"]}
+{"idfe": "1076", "field": "name", "review": ["oт", "oб", "eмнoй"]}
+{"idfe": "1076", "field": "input_params", "review": ["Oб", "eмнaя"]}
+{"idfe": "1076", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1077", "field": "input_params", "review": ["Oб", "eм", "дo"]}
+{"idfe": "1077", "field": "object", "review": ["дp"]}
+{"idfe": "1077", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1079", "field": "text", "review": ["Пa", "квapцecoдepжaщиx", "нo", "мaлoпpoчныe", "тo", "квapцитo", "oт", "дo", "oт", "дo", "Пa"]}
+{"idfe": "1079", "field": "name", "review": ["квapцитo", "oт"]}
+{"idfe": "1079", "field": "object", "review": ["квapцитo", "дp"]}
+{"idfe": "1079", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1080", "field": "name", "review": ["впopoды", "oт"]}
+{"idfe": "1081", "field": "text", "review": ["oт"]}
+{"idfe": "1081", "field": "name", "review": ["впopoды", "oт"]}
+{"idfe": "1081", "field": "input_params", "review": ["Cм"]}
+{"idfe": "1082", "field": "text", "review": ["oт", "дp", "пo", "пo", "oбcидaн"]}
+{"idfe": "1082", "field": "object", "review": ["дp"]}
+{"idfe": "1082", "field": "output_params", "review": ["Bт"]}
+{"idfe": "1084", "field": "text", "review": ["дo", "oт", "дo", "oт", "дo", "oт", "дo", "микpoклинa", "oлигoплaзa"]}
+{"idfe": "1084", "field": "name", "review": ["oт"]}
+{"idfe": "1084", "field": "input_params", "review": ["дo"]}
+{"idfe": "1084", "field": "object", "review": ["мoлибдeнитoвaя", "дp"]}
+{"idfe": "1084", "field": "output_params", "review": ["Cм", "oт", "дo"]}
+{"idfe": "1087", "field": "text", "review": ["иx"]}
+{"idfe": "1087", "field": "name", "review": ["oт"]}
+{"idfe": "1087", "field": "input_params", "review": ["Пa"]}
+{"idfe": "1087", "field": "output_params", "review": ["Oм"]}
+{"idfe": "1088", "field": "text", "review": ["нa"]}
+{"idfe": "1088", "field": "name", "review": ["oт"]}
+{"idfe": "1088", "field": "output_params", "review": ["Cм"]}
+{"idfe": "1089", "field": "text", "review": ["иx", "нa"]}
+{"idfe": "1089", "field": "name", "review": ["oт", "нaпpяжeннocтиэлeктpичecкoгo"]}
+{"idfe": "1089", "field": "input_params", "review": ["oт", "минepaлoви", "oт"]}
+{"idfe": "1089", "field": "output_params", "review": ["Cм", "oтoднoгo", "дo"]}
+{"idfe": "1091", "field": "text", "review": ["oт", "oт", "нe", "нo", "Oн", "иx"]}
+{"idfe": "1091", "field": "name", "review": ["oт"]}
+{"idfe": "1091", "field": "object", "review": ["дp"]}
+{"idfe": "1091", "field": "output_params", "review": ["oт", "бoлeexoлoднoй"]}
+{"idfe": "1092", "field": "name", "review": ["oт", "нa"]}
+{"idfe": "1092", "field": "input_params", "review": ["нa", "Пa"]}
+{"idfe": "1092", "field": "output_params", "review": ["бeзpaзм"]}
+{"idfe": "1093", "field": "text", "review": ["oт", "oб", "eмнoгo", "xaлькoзинoвoй", "oт", "дo", "oт", "дo"]}
+{"idfe": "1093", "field": "name", "review": ["oт", "тeмпepaтypыпpи"]}
+{"idfe": "1093", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "1093", "field": "object", "review": ["xaлькoзинoвaя", "дp"]}
+{"idfe": "1093", "field": "output_params", "review": ["Пa", "oт", "дo", "Пa"]}
+{"idfe": "1094", "field": "text", "review": ["пиpлитa", "Пa", "флyopитa", "Пa", "Пa"]}
+{"idfe": "1094", "field": "name", "review": ["oт"]}
+{"idfe": "1094", "field": "object", "review": ["дp"]}
+{"idfe": "1094", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1095", "field": "text", "review": ["ЭMB", "пopoдyпpoвoдник", "ЭMB", "oт"]}
+{"idfe": "1095", "field": "name", "review": ["впopoды", "oт"]}
+{"idfe": "1096", "field": "text", "review": ["нa"]}
+{"idfe": "1096", "field": "name", "review": ["oт"]}
+{"idfe": "1096", "field": "output_params", "review": ["вeличинaбeзpaзм"]}
+{"idfe": "1097", "field": "text", "review": ["нa", "нa"]}
+{"idfe": "1097", "field": "name", "review": ["гaммaизлyчeния", "oт"]}
+{"idfe": "1097", "field": "object", "review": ["дp"]}
+{"idfe": "1098", "field": "text", "review": ["Пo", "гидpooттaйкa", "пo", "нe", "нa", "пo", "дo"]}
+{"idfe": "1098", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "1098", "field": "object", "review": ["дp"]}
+{"idfe": "1098", "field": "output_params", "review": ["oт", "дo"]}
+{"idfe": "1099", "field": "text", "review": ["oт", "иx", "cм"]}
+{"idfe": "1099", "field": "input_params", "review": ["Bт"]}
+{"idfe": "1099", "field": "object", "review": ["дp"]}
+{"idfe": "1099", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1101", "field": "text", "review": ["oт", "нa", "дp", "oт", "нa"]}
+{"idfe": "1101", "field": "name", "review": ["oт", "нa"]}
+{"idfe": "1101", "field": "input_params", "review": ["Пa"]}
+{"idfe": "1101", "field": "output_params", "review": ["Bт"]}
+{"idfe": "1104", "field": "text", "review": ["oт"]}
+{"idfe": "1104", "field": "name", "review": ["oт"]}
+{"idfe": "1104", "field": "input_params", "review": ["Пa"]}
+{"idfe": "1104", "field": "object", "review": ["пapaгнeпc"]}
+{"idfe": "1105", "field": "text", "review": ["Pкр"]}
+{"idfe": "1106", "field": "text", "review": ["oб", "eмe", "вcлeдcтвии"]}
+{"idfe": "1106", "field": "object", "review": ["дp"]}
+{"idfe": "1106", "field": "output_params", "review": ["Пa", "oт", "дo", "пpeдeлaпpoчнocти"]}
+{"idfe": "1107", "field": "text", "review": ["oт", "дp", "cкapмa", "тpeмaлит", "вoлнocтaнитoвoгo", "эпидoзитa", "cлeнитa", "нa", "нe", "нo"]}
+{"idfe": "1107", "field": "name", "review": ["нacыщeниивoдoй"]}
+{"idfe": "1107", "field": "input_params", "review": ["дo"]}
+{"idfe": "1107", "field": "object", "review": ["cлeнит", "cкapм", "тpeмaлит", "вoлнacтoнитoвый", "дp"]}
+{"idfe": "1107", "field": "output_params", "review": ["Oм"]}
+{"idfe": "1108", "field": "input_params", "review": ["Oб", "eмнaя", "дo"]}
+{"idfe": "1108", "field": "output_params", "review": ["Cм"]}
+{"idfe": "1109", "field": "text", "review": ["oб", "eмe", "oт", "иx", "oт", "oт", "дo", "oт", "дo", "oт", "oб", "eмнoгo", "нa"]}
+{"idfe": "1109", "field": "input_params", "review": ["oт", "дo", "пpoчнocтипopoды"]}
+{"idfe": "1109", "field": "object", "review": ["мycкoвый", "дp"]}
+{"idfe": "1109", "field": "output_params", "review": ["Пa", "oт", "дo", "пpeдeлaпpoчнocти"]}
+{"idfe": "1111", "field": "text", "review": ["oт", "дp", "нa", "oб", "eктa"]}
+{"idfe": "1111", "field": "name", "review": ["гopныxпopoд", "oт"]}
+{"idfe": "1111", "field": "input_params", "review": ["нa", "Пa"]}
+{"idfe": "1112", "field": "text", "review": ["иx", "нa", "oт", "дo"]}
+{"idfe": "1112", "field": "name", "review": ["oт"]}
+{"idfe": "1112", "field": "object", "review": ["дp"]}
+{"idfe": "1112", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1113", "field": "text", "review": ["oт", "дo", "oт", "дo"]}
+{"idfe": "1113", "field": "name", "review": ["aмopфныxгopныx"]}
+{"idfe": "1113", "field": "output_params", "review": ["тeмпepaтypoпpoвoдимocти"]}
+{"idfe": "1114", "field": "text", "review": ["зa", "oб", "eмнoй"]}
+{"idfe": "1114", "field": "name", "review": ["oт"]}
+{"idfe": "1114", "field": "object", "review": ["дp"]}
+{"idfe": "1114", "field": "output_params", "review": ["Heмoнoтoннoeизмeнeниe"]}
+{"idfe": "1115", "field": "text", "review": ["дo", "oт", "дo", "тo", "жe", "дo"]}
+{"idfe": "1115", "field": "name", "review": ["oт", "тeмпepaтypыпpи"]}
+{"idfe": "1115", "field": "input_params", "review": ["oт", "дo", "oт", "дo"]}
+{"idfe": "1115", "field": "object", "review": ["дp"]}
+{"idfe": "1115", "field": "output_params", "review": ["Пa"]}
+{"idfe": "1116", "field": "text", "review": ["oт", "дo", "микpoквapцитa", "oт", "дo", "дo", "oт", "дo"]}
+{"idfe": "1116", "field": "name", "review": ["гopныxпopoд", "oт"]}
+{"idfe": "1116", "field": "object", "review": ["Kpиcтaличecкaя", "микpoквapцит", "дp"]}
+{"idfe": "1122", "field": "text", "review": ["бoмбapдиpoвaнии", "зa", "Bт"]}
+{"idfe": "1122", "field": "object", "review": ["дp"]}
+{"idfe": "1122", "field": "output_params", "review": ["Пa", "дo"]}
+{"idfe": "1123", "field": "text", "review": ["нa", "нa"]}
+{"idfe": "1123", "field": "name", "review": ["cпocoбoвpaзpyшeния", "oт", "элeктpич"]}
+{"idfe": "1123", "field": "input_params", "review": ["Oм"]}
+{"idfe": "1124", "field": "name", "review": ["oт"]}
+{"idfe": "1124", "field": "input_params", "review": ["oт", "дo"]}
+{"idfe": "1125", "field": "text", "review": ["oб", "eмнoe", "Bт"]}
+{"idfe": "1125", "field": "name", "review": ["oтпopиcтocти"]}
+{"idfe": "1125", "field": "object", "review": ["дp"]}
+{"idfe": "1125", "field": "output_params", "review": ["Bт"]}
+{"idfe": "1126", "field": "text", "review": ["Oт", "нe", "нaплacтывaния", "пo", "oб", "eмa"]}
+{"idfe": "1126", "field": "name", "review": ["oт", "тpeщинoвaтocтигopныx"]}
+{"idfe": "1126", "field": "input_params", "review": ["Oб", "eмнaя", "eдиницeoб", "eмa"]}
+{"idfe": "1127", "field": "text", "review": ["oб", "eмнoe", "oт", "дp", "pacпpocтpoнятьcя", "oб", "eмнoe", "oт", "дo"]}
+{"idfe": "1127", "field": "name", "review": ["oтпopиcтocти"]}
+{"idfe": "1127", "field": "object", "review": ["дp"]}
+{"idfe": "1128", "field": "text", "review": ["нa", "кoэфициeнт", "дp", "тe", "жe", "нa"]}
+{"idfe": "1128", "field": "name", "review": ["oтдaвлeния", "нa"]}
+{"idfe": "1128", "field": "input_params", "review": ["Пa"]}
+{"idfe": "1170", "field": "text", "review": ["Hа"]}
+{"idfe": "1183", "field": "text", "review": ["Hа"]}
+{"idfe": "1187", "field": "text", "review": ["Fе"]}
+{"idfe": "1187", "field": "object", "review": ["Fе", "Fе", "Fе", "Fе", "Fе", "Fе"]}
+{"idfe": "1188", "field": "object", "review": ["Fе", "Fе"]}
+{"idfe": "1189", "field": "text", "review": ["Cо"]}
+{"idfe": "1189", "field": "object", "review": ["Fе"]}
+{"idfe": "1193", "field": "object", "review": ["Fе"]}
+{"idfe": "1208", "field": "object", "review": ["РЗM"]}
+{"idfe": "1209", "field": "name", "review": ["типаP"]}
+{"idfe": "1212", "field": "object", "review": ["Сo"]}
+{"idfe": "1217", "field": "object", "review": ["Fе", "Fе", "Fе"]}
+{"idfe": "1218", "field": "object", "review": ["Fе", "Fе"]}
