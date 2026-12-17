@@ -13,3 +13,7 @@ __pycache__/
 .env
 checkpoint_local.json
 launch_settings.json
+
+runtime/
+/БД/Демо модуля ФЭ_v06/
+/БД/Демо модуля ФЭ_v05/
