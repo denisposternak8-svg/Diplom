@@ -1,0 +1,17 @@
+{
+  "typography_extra": 119,
+  "train": 1049,
+  "validation": 98,
+  "test": 50,
+  "reviewed": 200,
+  "merged": {
+    "599": "598"
+  },
+  "sha256": {
+    "test.jsonl": "04af2dbdb0b6296ca69317dd827e27faca48e8e0878a0f1e12da4f7446cd4cbe",
+    "train.jsonl": "a3229c844073497bc14a0d9504800d57b1e9d45f9ebd61aaebe37b7f0be8d03e",
+    "train_chat.jsonl": "1b6d0bf256b962be0c4ade2f87151477deb515bca715b69894f2fdfae80e1c47",
+    "validation.jsonl": "4da075d55bf4e04232bfb18cd725f9102084052f2be26d147b4cca0228602f5f",
+    "validation_chat.jsonl": "63791b32ae4c8cd4c54425b71d5cf62cd8183bfd0ad3272c1eb736f394774333"
+  }
+}

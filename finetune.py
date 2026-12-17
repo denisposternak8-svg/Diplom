@@ -3,7 +3,15 @@ from pathlib import Path
 import benchmark as b
 ROOT=Path(__file__).resolve().parent
 def main():
-    a=argparse.ArgumentParser();a.add_argument('mode',choices=['base','train','after']);a.add_argument('--checkpoint',required=True);a.add_argument('--patent',action='store_true');a.add_argument('--direct',action='store_true');a.add_argument('--filtered',action='store_true');a.add_argument('--epochs',type=int,default=3);a.add_argument('--max-length',type=int,default=2048);args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('mode',choices=['base','train','after']);a.add_argument('--checkpoint',required=True);a.add_argument('--patent',action='store_true');a.add_argument('--direct',action='store_true');a.add_argument('--filtered',action='store_true');a.add_argument('--epochs',type=int,default=3);a.add_argument('--max-length',type=int,default=2048);a.add_argument('--v03',action='store_true',help='Use verified curated v03 and separate outputs');args=a.parse_args()
+    work=ROOT/'quality_v03' if args.v03 else ROOT
+    if args.v03:
+        from quality_v03.verify import verify
+        splits=verify()
+        read_rows=splits.__getitem__
+        print('Dataset v03 verified', {k:len(v) for k,v in splits.items()},flush=True)
+    else:
+        read_rows=b.read_rows
     checkpoint=Path(args.checkpoint).resolve()
     if not (checkpoint/'config.json').is_file() or not list(checkpoint.glob('*.safetensors')):raise RuntimeError('Нужна локальная папка исходного HF checkpoint с config.json и safetensors. Не GGUF или Ollama blob.')
     import torch
@@ -17,7 +25,8 @@ def main():
     if config.get('quantization_config'):raise RuntimeError('Нужны исходные веса, не уже квантованный checkpoint.')
     if free < size/4 + 2*2**30:raise RuntimeError('Недостаточно свободной VRAM даже по предварительной оценке QLoRA. Нужна более мощная GPU или другая согласованная конфигурация.')
     signature={'checkpoint':str(checkpoint),'config_sha256':hashlib.sha256((checkpoint/'config.json').read_bytes()).hexdigest(),'weight_files':{p.name:p.stat().st_size for p in checkpoint.glob('*.safetensors')},'max_length':args.max_length,'torch':torch.__version__,'prompt_sha256':hashlib.sha256(b.SYSTEM.encode()).hexdigest()}
-    out=ROOT/'training';out.mkdir(exist_ok=True); manifest=out/'configuration.json'
+    if args.v03:signature['dataset_sha256']=hashlib.sha256((work/'data/audit.json').read_bytes()).hexdigest()
+    out=work/'training';out.mkdir(exist_ok=True); manifest=out/'configuration.json'
     if manifest.exists() and json.loads(manifest.read_text(encoding='utf8'))!=signature:raise RuntimeError('Checkpoint/config changed; use a separate copy of the package.')
     b.save(manifest,signature)
     dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
@@ -44,13 +53,13 @@ def main():
         model.print_trainable_parameters()
         model.config.use_cache=False
         b.save(out/'training_settings.json',{'epochs':args.epochs,'lora_r':8,'lora_alpha':16,'learning_rate':1e-4,'accumulation':8,'seed':42});opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=1e-4)
-        train=b.read_rows('train');valid=b.read_rows('validation');best=float('inf');history=[]
+        train=read_rows('train');valid=read_rows('validation');best=float('inf');history=[]
         for epoch in range(1,args.epochs+1):
             model.train();random.Random(42+epoch).shuffle(train);opt.zero_grad();losses=[]
             for i,r in enumerate(train,1):
                 x,y=tokens(r);loss=model(input_ids=x,labels=y).loss
                 if not torch.isfinite(loss):raise RuntimeError('Non-finite loss')
-                (loss/8).backward();losses.append(float(loss.detach()))
+                (loss/min(8,len(train)-8*((i-1)//8))).backward();losses.append(float(loss.detach()))
                 if i%8==0 or i==len(train):torch.nn.utils.clip_grad_norm_(model.parameters(),1.0);opt.step();opt.zero_grad()
                 if i%10==0:print('epoch',epoch,i,'/',len(train),'loss',round(statistics.mean(losses[-10:]),4),flush=True)
             model.eval();vals=[]
@@ -77,10 +86,10 @@ def main():
             torch.cuda.synchronize()
             return tok.decode(y[0,len(p):],skip_special_tokens=True).strip()
         identity={**signature,'mode':args.mode,'adapter_sha256':hashlib.sha256((adapter/'adapter_model.safetensors').read_bytes()).hexdigest() if args.mode=='after' else None}
-        path=patent23.run('Bonsai 2 27B HF '+args.mode,'hf',ROOT/'results'/(('v232' if args.filtered else 'v231' if args.direct else 'v23')+'_bonsai_hf_'+args.mode),generate,identity=identity)
+        path=patent23.run('Bonsai 2 27B HF '+args.mode,'hf',work/'results'/(('v232' if args.filtered else 'v231' if args.direct else 'v23')+'_bonsai_hf_'+args.mode),generate,identity=identity)
         webbrowser.open(path.as_uri());return
-    rows=b.read_rows('test');folder=ROOT/'results'/('hf_'+args.mode);folder.mkdir(parents=True,exist_ok=True)
-    b.save(folder/'configuration.json',{**signature,'mode':args.mode,'adapter':str(adapter) if args.mode=='after' else None,'test_sha256':hashlib.sha256((ROOT/'data/test.jsonl').read_bytes()).hexdigest()})
+    rows=read_rows('test');folder=work/'results'/('hf_'+args.mode);folder.mkdir(parents=True,exist_ok=True)
+    b.save(folder/'configuration.json',{**signature,'mode':args.mode,'adapter':str(adapter) if args.mode=='after' else None,'test_sha256':hashlib.sha256((work/'data/test.jsonl').read_bytes()).hexdigest()})
     for i,r in enumerate(rows,1):
         path=folder/(r['idfe']+'.json')
         if path.exists():continue
