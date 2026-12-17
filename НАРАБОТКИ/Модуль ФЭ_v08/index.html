@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ФЭ · Анализ патентов</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 42 42" width="40" height="40" fill="none"><rect width="42" height="42" rx="13" fill="#08786b"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M8 23C13 23 14 12 20 12S27 23 34 23"/><path d="M8 29C15 29 16 19 21 19S28 29 34 29" opacity=".7"/></g></svg><div>Физические эффекты<small>Патентный анализ</small></div></div>
+<nav id="nav"></nav>
+<div class="bottom"><small>Модуль v08 · RAG v22</small></div>
+</aside>
+<main>
+<header><div><h1 id="heading">Анализ патентов</h1><p id="subtitle"></p></div><div id="scope"><button onclick="scope('own')">Мои запуски</button><button onclick="scope('archive')">Архив v22</button></div></header>
+<div id="banner" hidden></div>
+<div id="live" hidden></div>
+<section id="analysis">
+<div class="box">
+<div class="tabs"><button class="on" onclick="mode('sample')">Из подборки</button><button onclick="mode('text')">Вставить текст</button><button onclick="mode('files')">Загрузить файлы</button></div>
+<div class="pad">
+<div id="sample"><div class="row"><input type="search" id="filter" placeholder="Поиск по номеру или названию" oninput="samples()"><button class="quiet" onclick="selectAll()">Выбрать видимые</button></div><div id="list"></div></div>
+<div id="text" hidden><div class="cols"><label>Номер патента<input id="pid" placeholder="RU…"></label><label>Год публикации<input type="number" id="year" placeholder="Необязательно"></label><label>Классы МПК<input id="classes" placeholder="H01L, G01N"></label></div><textarea rows="8" id="body" placeholder="Вставьте текст выбранного раздела патента"></textarea><small>Без номера идентификатор формируется по тексту. Для К2 и К3 нужны год и классы.</small></div>
+<div id="files" hidden><label class="upload">Выберите один или несколько файлов<input type="file" id="file" accept=".txt,.json,.jsonl" multiple onchange="readFiles()"></label><p id="fileinfo"></p><small>TXT в UTF-8, JSON или JSONL. До 100 документов и 25 МБ. Для TXT номером служит имя файла.</small><details><summary>Пример записи JSON</summary><pre>{"patent_id":"RU…","year":2024,"classifications":"H01L; G01N","description":"Текст описания…"}</pre>Можно использовать поля text, description, abstract и claims. Для массива JSON заключите записи в квадратные скобки.</details></div>
+<div class="row"><small id="selected"></small><button class="quiet" id="clear" onclick="chosen.clear();samples()">Снять выбор</button></div>
+</div></div>
+<div class="box pad">
+<div class="cols"><label>Раздел документа<select id="field"><option value="description">Описание</option><option value="claims">Формула изобретения</option><option value="abstract">Реферат</option></select></label>
+<label>Сервер<select id="backend" onchange="models()"><option value="ollama">Ollama</option><option value="lmstudio">LM Studio</option><option value="llama">llama.cpp</option></select></label>
+<label>Модель<select id="model"></select></label></div>
+<div class="row"><small id="health"></small><button class="quiet" onclick="models()">Обновить модели</button></div>
+<hr><div class="row actions"><small>Предпросмотр покажет фрагменты и карточки без вызова языковой модели.</small><button id="preview" onclick="start(true)">Предпросмотр E5</button><button class="primary" id="start" onclick="start(false)">Запустить анализ</button></div>
+</div>
+</section>
+<section id="history" hidden><div class="row tools"><input type="search" id="hquery" oninput="historyList()" placeholder="Номер, название, модель или партия"><select id="hfilter" onchange="historyList()"><option value="">Все запуски</option><option value="done">Готово</option><option value="check">Нужна проверка</option><option value="error">Ошибки</option><option value="stopped">Остановлено</option></select></div><div id="events"></div></section>
+<section id="catalog" hidden><div class="row tools"><input id="query" type="search" placeholder="Название, синоним, код FE или IDFE" oninput="catalog(0)"><select id="origin" onchange="catalog(0)"><option value="">Все карточки</option><option value="main">FEText</option><option value="other">Другие источники</option></select></div><div id="catalogList"></div></section>
+<section id="rating" hidden><div class="box pad"><div class="row tools"><label>Основание<select id="basis" onchange="refresh()"><option value="0">Все основные применения</option><option value="1">Только проверенные основные</option></select></label><label>Условие К5<select id="param" onchange="by('target').value='';refresh()"><option value="temp">Температура, °C</option><option value="pressure">Давление, Па</option><option value="voltage">Напряжение, В</option><option value="frequency">Частота, Гц</option><option value="humidity">Влажность, %</option></select></label><label>Значение<input type="number" step="any" id="target" placeholder="Для К5" onchange="refresh()"></label><button onclick="go('method')">Как считаем</button></div><small>Результаты предварительные. Сравнивайте строки только в пределах одной группы доступных критериев.</small></div><div class="box pad"><details><summary>Настроить веса К1–К5</summary><p>Веса положительные. Сумма автоматически приводится к 100 %.</p><div class="row tools" id="weights"></div><p id="normal"></p></details><div class="row tools"><button onclick="compare08()">Сравнить эффекты</button><button onclick="download08('docx')">Word</button><button onclick="download08('xlsx')">Excel</button></div></div><div id="rank"></div></section>
+<section id="terms" hidden><div class="box pad"><label>Физическая величина или фраза<input type="search" id="term" placeholder="Например, электрическое поле" oninput="terms()"></label><div id="termList"></div></div></section>
+<section id="method" hidden><article class="box pad">
+<h2>Что входит в расчёт</h2><p>Один патент учитывается один раз по последнему успешному анализу его номера. Повторный запуск заменяет предыдущий в статистике, но остаётся в истории. Предпросмотры, ошибки и остановленные задания исключаются. Архив считается отдельно. Для сопоставимых выводов используйте одну модель и один раздел.</p>
+<p>Программа предлагает роль по цитате и контекстным признакам. В расчёт входят только основные применения. Подтверждение в истории имеет приоритет. Переключатель «Только проверенные» ограничивает числитель, общий размер выборки сохраняется.</p>
+<h3>К1 · Патентная активность</h3><p>Доля документов с основным применением эффекта во всей обработанной выборке. Она зависит от подбора патентов.</p>
+<h3>К2 · Динамика патентования</h3><p>Сравниваем доли за первый и последний представленные годы. Балл равен (1 + последняя доля − первая доля) / 2. Требуются минимум два года и даты у всех документов. Для встроенной подборки берём последнюю дату из поля публикаций. Малые выборки и незавершённый год могут исказить результат.</p>
+<h3>К3 · Разнообразие применений</h3><p>Число уникальных классов МПК эффекта делим на число классов выборки. H01L и H01F относятся к одному классу H01. При пропуске классификации хотя бы у одного патента балл не вычисляется.</p>
+<h3>К4 · Наличие реализованных устройств</h3><p>В цитате ищем прямое сообщение об изготовлении. После проверки сведений присваивается 0,5 за изготовленный образец и 1 за изготовление вместе с испытаниями в одной цитате. Берём самый высокий уровень. Патент сам по себе изготовления не доказывает.</p>
+<h3>К5 · Доступность условий применимости</h3><p>Выберите одну величину и задайте значение в указанных единицах. Если оно входит хотя бы в один проверенный рабочий диапазон, балл равен 1. Если она вне всех известных диапазонов, балл равен 0 только для этого сценария. Без диапазона или цели оценка отсутствует.</p>
+<h3>Итог и покрытие</h3><p>По умолчанию каждый критерий весит 20 %. Итог равен взвешенной сумме. При пропусках сумма по известным баллам делится на их суммарный вес. Этот вес показывает покрытие. Рейтинг характеризует выбранный массив. Формулы и веса требуют согласования с руководителем.</p></article></section>
+</main>
+<dialog id="detail"><div class="row top"><button class="quiet" id="back" onclick="backDetail()">← Назад</button><button aria-label="Закрыть" onclick="by('detail').close()">Закрыть ×</button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div><script src="/app.js"></script></body></html>
